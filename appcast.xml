@@ -4,6 +4,15 @@
     <title>Detritus</title>
     <language>en</language>
     <item>
+      <title>Version 0.2.0</title>
+      <pubDate>Wed, 09 Dec 2026 10:37:47 GMT</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description>&lt;h3&gt;New&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Offers to move Detritus into Applications when it&amp;#x27;s opened from Downloads, so it&amp;#x27;s easy to find and keeps itself up to date&lt;/li&gt;&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/ciaochiang/detritus-releases/releases/download/v0.2.0/Detritus-0.2.0.zip" length="3559225" type="application/octet-stream" sparkle:edSignature="TJwPT5DzUJKD65UPknIks95HhtsTs05eAP2NU1j9QWDPWk+O+Ebox4Z5yhC9n7jhrDmN5GvthplV6Pvo1J7eBQ==" />
+    </item>
+    <item>
       <title>Version 0.1.0</title>
       <pubDate>Wed, 09 Dec 2026 06:53:24 GMT</pubDate>
       <sparkle:version>1</sparkle:version>
