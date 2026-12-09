@@ -1,7 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>Detritus</title>
     <language>en</language>
+    <item>
+      <title>Version 0.1.0</title>
+      <pubDate>Wed, 09 Dec 2026 06:53:24 GMT</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description>&lt;p&gt;The first early-access release. Everything is free while Detritus is in early access.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Finds leftovers from Xcode, Android Studio, Node, Flutter, Docker, Go, Rust, Python, Ruby and Java tools, and your editors.&lt;/li&gt;&lt;li&gt;Free Up cleans only what&amp;#x27;s safe. Files go to the Trash, so you can put them back; Docker&amp;#x27;s build cache is cleared by Docker itself.&lt;/li&gt;&lt;li&gt;Simulators, emulator images and project folders wait for you to decide.&lt;/li&gt;&lt;li&gt;Optional automatic cleaning and a Storage Budget keep things tidy on their own.&lt;/li&gt;&lt;li&gt;Found a problem or have an idea? Help → Send Feedback…&lt;/li&gt;&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/ciaochiang/detritus-releases/releases/download/v0.1.0/Detritus-0.1.0.zip" length="3537226" type="application/octet-stream" sparkle:edSignature="d1C04OXqlqFajGRaFGZB5DilhBRmndyl2V2AMeT1n2XQDMiNvOvb232pT5vtHkSnj8RRS+Rnem6rEBUXTwDBBA==" />
+    </item>
   </channel>
 </rss>
