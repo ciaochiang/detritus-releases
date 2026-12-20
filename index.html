@@ -249,7 +249,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Supported tools: five slots; one at a time crumbles into pixels and the next tool forms in its place
 // tool names only, all alike: most owners don't allow their logos on another product's site
-const tools=[["Xcode"],["Android Studio"],["Flutter"],["Node.js"],["Docker"],["Gradle"],["Swift"],["npm"],["Python"],["Rust"],["Go"],["Homebrew"],["CocoaPods"],["Yarn"],["pnpm"],["Bun"],["Expo"],["Ruby"],["Kubernetes"],["Terraform"],["Cypress"],["VS Code"],["JetBrains"],["Cursor"],["Maven"],["Windsurf"],["Playwright"],["Puppeteer"],["pre-commit"]];
+const tools=[["Xcode"],["Android Studio"],["Flutter"],["Node.js"],["Docker"],["Gradle"],["Swift"],["npm"],["Python"],["Rust"],["Go"],["Homebrew"],["CocoaPods"],["Yarn"],["pnpm"],["Bun"],["Expo"],["Ruby"],["Kubernetes"],["Terraform"],["Cypress"],["VS Code"],["JetBrains"],["Cursor"],["Maven"],["Windsurf"],["Playwright"],["Puppeteer"]];
 document.getElementById('toolList').textContent=': '+tools.map(t=>t[0]).join(', ')+'.';
 document.getElementById('toolCount').textContent=tools.length+' tools and counting';
 const shown=tools;
