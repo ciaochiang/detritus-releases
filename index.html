@@ -143,6 +143,31 @@ footer{padding:28px max(5vw,16px);color:var(--faint);font-size:14px;border-top:1
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.bit,.mark b{animation:none!important}.logo{transition:none}}
+/* feedback popup (#103): the app's Send Feedback popup, opened from the footer */
+.fb{border:0;padding:0;background:transparent;color:var(--ink);max-width:calc(100vw - 32px);width:520px}
+.fb::backdrop{background:light-dark(rgba(28,28,30,.28),rgba(0,0,0,.5));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.fb form{margin:0;background:light-dark(#F4F0EB,#121628);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.22);padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+.fb h2{font-size:30px;margin:0;letter-spacing:-.01em}
+.fb h2 span{font-size:18px;color:var(--soft);font-weight:600;margin-left:6px}
+.fb fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.fb label.kind{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--rule);background:var(--card);cursor:pointer}
+.fb label.kind:has(input:checked){border-color:var(--accent)}
+.fb label.kind input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.fb label.kind b{display:block;font-size:15px}
+.fb label.kind small{display:block;font-size:13px;color:var(--soft)}
+.fb .back{align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.fb .back button{font:600 14px/1 inherit;font-family:inherit;color:var(--ink);background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.12));border:0;border-radius:14px;padding:7px 12px 7px 9px;cursor:pointer}
+.fb textarea{font:15px/1.45 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;min-height:150px;resize:vertical}
+.fb textarea:focus-visible,.fb input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb .line{font-size:13px;color:var(--soft);margin:0}
+.fb .line.warn{color:var(--ink)}
+.fb .line.warn::before{content:"";display:inline-block;width:7px;height:7px;border-radius:4px;background:#E8A23A;margin-right:8px}
+.fb .row{display:flex;justify-content:flex-end;gap:10px}
+.fb .row button{font:600 14px/1 inherit;font-family:inherit;border-radius:18px;padding:10px 20px;cursor:pointer;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.fb .row button.go{background:var(--accent);color:var(--onAccent);border-color:transparent;font-weight:700}
+.fb .row button:disabled{opacity:.4;cursor:default}
+.fb [hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -236,7 +261,31 @@ Delete? [y/N] <span class="p">y</span>
   <p style="margin-top:26px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Mac</a></p>
 </div></section>
 
-<footer><div class="wrap"><span>Made for developers on the Mac. Tool names are trademarks of their owners.</span><span><a href="https://github.com/ciaochiang/detritus-releases/issues/new">Send feedback</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">All versions</a></span></div></footer>
+<footer><div class="wrap"><span>Made for developers on the Mac. Tool names are trademarks of their owners.</span><span><a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">Send feedback</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">All versions</a></span></div></footer>
+
+<dialog class="fb" id="feedback" aria-labelledby="fbTitle"><form id="fbForm" novalidate>
+  <div id="fbPick">
+    <h2 id="fbTitle">What's on your mind?</h2>
+    <fieldset style="margin-top:16px"><legend class="sr">Kind of note</legend>
+      <label class="kind"><input type="radio" name="kind" value="bug"><span><b>Bug</b><small>Something doesn't work as it should</small></span></label>
+      <label class="kind"><input type="radio" name="kind" value="idea"><span><b>Idea</b><small>Something you'd like Detritus to do</small></span></label>
+      <label class="kind"><input type="radio" name="kind" value="question"><span><b>Question</b><small>Something you're not sure about</small></span></label>
+    </fieldset>
+  </div>
+  <div id="fbWrite" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="back"><button type="button" id="fbBack">‹ Back</button><span id="fbKind"></span></div>
+    <h2 id="fbAsk"></h2>
+    <label class="sr" for="fbText">Your note</label>
+    <textarea id="fbText" maxlength="8000"></textarea>
+    <div id="fbCheck"></div>
+  </div>
+  <div id="fbSent" hidden>
+    <h2>Sent<span>thank you</span></h2>
+    <p class="line" style="font-size:15px;margin-top:12px">It went straight to the people who make Detritus.</p>
+  </div>
+  <p class="line" id="fbLine" aria-live="polite"></p>
+  <div class="row"><button type="button" id="fbCancel">Cancel</button><button type="submit" class="go" id="fbGo">Next</button></div>
+</form></dialog>
 
 <script>
 {
@@ -305,6 +354,76 @@ const checkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 copyBtn.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(document.getElementById('brew').textContent);copyBtn.innerHTML=checkIcon;copyBtn.setAttribute('aria-label','Copied')}catch(_){copyBtn.title='Select the command and copy it'}
   setTimeout(()=>{copyBtn.innerHTML=copyIcon;copyBtn.setAttribute('aria-label','Copy')},1600)});
+
+// Send feedback (#103): the app's popup on the site. Pick a kind, write, send; ‹ Back keeps the text.
+// Sends only the kind and the text to feedback.detritusapp.com, which posts it to a private channel.
+// Cloudflare's spam check (Turnstile) loads only once the popup opens and shows itself only when it isn't sure.
+const FEEDBACK='https://feedback.detritusapp.com/',SITE_KEY='0x4AAAAAAG4ofLcSFQUmEek1',MAX=4000;
+const KIND={bug:['Bug','What happened?'],idea:['Idea','What would you like Detritus to do?'],question:['Question','What would you like to know?']};
+const $=id=>document.getElementById(id);
+const dlg=$('feedback'),form=$('fbForm'),text=$('fbText'),line=$('fbLine'),go=$('fbGo'),cancel=$('fbCancel');
+const PRIVATE='Sends only what you write. No account, no address, nothing else.';
+let step='pick',sending=false,failure='',token='',widget=null,checkLoading=null;
+const kind=()=>form.elements.kind.value;
+function loadCheck(){
+  if(checkLoading)return checkLoading;
+  checkLoading=new Promise((ok,no)=>{window.fbCheckReady=ok;const s=document.createElement('script');
+    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=fbCheckReady&render=explicit';s.async=true;s.onerror=no;document.head.appendChild(s)});
+  checkLoading.catch(()=>{checkLoading=null});
+  return checkLoading;
+}
+function startCheck(){
+  loadCheck().then(()=>{
+    if(widget!==null){turnstile.reset(widget);return}
+    widget=turnstile.render('#fbCheck',{sitekey:SITE_KEY,appearance:'interaction-only',action:'feedback',
+      callback:t=>{token=t;draw()},'expired-callback':()=>{token='';draw()},'error-callback':()=>{token='';failure="Couldn't send right now. Try again later.";draw()}});
+  },()=>{failure="Couldn't send right now. Try again later.";draw()});
+}
+function draw(){
+  $('fbPick').hidden=step!=='pick';$('fbWrite').hidden=step!=='write';$('fbSent').hidden=step!=='sent';
+  const k=kind(),n=text.value.trim().length,over=text.value.trim().length-MAX;
+  cancel.hidden=step==='sent';cancel.disabled=sending;
+  line.className='line';
+  if(step==='pick'){
+    $('fbTitle').textContent="What's on your mind?";
+    line.textContent=text.value.trim()?'What you wrote is kept. Pick another kind and it comes with you.':PRIVATE;
+    go.textContent='Next';go.disabled=!k;
+  }else if(step==='write'){
+    $('fbKind').textContent=KIND[k][0];$('fbAsk').textContent=KIND[k][1];
+    if(failure){line.className='line warn';line.textContent=failure}
+    else if(over>0){line.className='line warn';line.textContent=over===1?'Too long by 1 character':`Too long by ${over} characters`}
+    else line.textContent=PRIVATE;
+    go.textContent=sending?'Sending…':failure?'Try Again':'Send';
+    go.disabled=sending||n===0||over>0||(!token&&!failure);
+  }else{line.textContent='';go.textContent='Done';go.disabled=false}
+}
+function openFeedback(e){
+  if(e)e.preventDefault();
+  if(step==='sent'){step='pick';form.reset();failure=''}
+  draw();dlg.showModal();
+}
+$('feedbackLink').addEventListener('click',openFeedback);
+form.elements.kind.forEach(r=>r.addEventListener('change',draw));
+text.addEventListener('input',()=>{if(token)failure='';draw()});
+$('fbBack').addEventListener('click',()=>{step='pick';failure='';draw()});
+cancel.addEventListener('click',()=>{if(!sending)dlg.close()});
+dlg.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(step==='pick'){if(!kind())return;step='write';draw();text.focus();startCheck();return}
+  if(step==='sent'){dlg.close();return}
+  if(go.disabled)return;
+  if(!token){failure='';draw();startCheck();return} // the check failed: Try Again runs it again
+  sending=true;failure='';draw();
+  try{
+    const r=await fetch(FEEDBACK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:kind(),text:text.value.trim(),turnstile:token})});
+    if(r.ok){step='sent';text.value=''}
+    else failure=r.status===429?"Couldn't send: too many notes at once. Try again in a minute.":"Couldn't send right now. Try again later.";
+  }catch(_){failure="Couldn't send. Check your internet connection."}
+  sending=false;token='';
+  if(step==='write')startCheck(); // a check passes once: a new one for Try Again
+  draw();
+});
 }
 </script>
 </body>
