@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xcode takes too much space: what you can delete</title>
+<meta name="description" content="What fills your Mac when you use Xcode, what's safe to delete (build files, old Simulators, old iOS versions), and what to keep.">
+<link rel="canonical" href="https://detritusapp.com/guides/xcode-disk-space/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Xcode takes too much space: what you can delete">
+<meta property="og:description" content="What fills your Mac when you use Xcode, what's safe to delete (build files, old Simulators, old iOS versions), and what to keep.">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/guides/xcode-disk-space/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download</a></div></header>
+
+<main><article>
+<h1>Xcode takes too much space. What can you delete?</h1>
+<p class="lede">Most of it isn't Xcode itself. It's build files, Simulators and iOS versions that pile up beside it. Much of that can go, but not all of it.</p>
+<div class="short"><b>The short answer</b><ul>
+<li><strong>Delete any time:</strong> build files (DerivedData), and Simulators that can't start any more.</li>
+<li><strong>Delete if you don't use them:</strong> old iOS versions, and files for phones you no longer have.</li>
+<li><strong>Look first:</strong> archives, and Simulators with apps and data you set up.</li></ul></div>
+
+<h2>See what takes the space</h2>
+<p>Open Terminal and paste this. It only measures, and can take a minute.</p>
+<div class="cmd"><pre><code>du -sh ~/Library/Developer/Xcode/* ~/Library/Developer/CoreSimulator/Devices | sort -hr</code></pre></div>
+<p>These are the big ones:</p>
+<div class="table" role="region" aria-label="What Xcode keeps" tabindex="0"><table>
+<thead><tr><th scope="col">Folder</th><th scope="col">What it is</th><th scope="col">Can it go?</th></tr></thead>
+<tbody>
+<tr><th scope="row">DerivedData</th><td data-label="What it is">Build files and indexes for each project</td><td data-label="Can it go?">Yes. Xcode makes them again.</td></tr>
+<tr><th scope="row">iOS DeviceSupport</th><td data-label="What it is">Files copied from each iPhone you connected</td><td data-label="Can it go?">Yes, for phones and versions you don't use. Xcode copies them again when you connect the phone.</td></tr>
+<tr><th scope="row">Devices</th><td data-label="What it is">Your Simulators, with the apps and data in them</td><td data-label="Can it go?">Only the ones you don't need. Their data doesn't come back.</td></tr>
+<tr><th scope="row">Archives</th><td data-label="What it is">The builds you made to send to the App Store</td><td data-label="Can it go?">Be careful. They can't be made again.</td></tr>
+</tbody></table></div>
+<p>The iOS versions that Simulators run on aren't in this list. They're outside your home folder, and often several gigabytes each.</p>
+
+<h2>Delete Xcode's build files</h2>
+<ol><li>Quit Xcode.</li><li>In Finder, choose Go → Go to Folder… and paste <code>~/Library/Developer/Xcode/DerivedData</code></li><li>Move the folders of projects you're done with to the Trash, or all of them. Then empty the Trash: the space only comes back after that.</li></ol>
+<p>Your code isn't in there. The next build of each project takes longer, because Xcode starts from scratch and may download its Swift packages again.</p>
+<p>If you moved DerivedData, Xcode → Settings → Locations shows where it is.</p>
+
+<h2>Delete Simulators that can't start</h2>
+<p>When an iOS version is removed, its Simulators stay behind, taking space and unable to start. This lists them:</p>
+<div class="cmd"><pre><code>xcrun simctl list devices unavailable</code></pre></div>
+<p>And this deletes them, with the apps and data inside:</p>
+<div class="cmd"><pre><code>xcrun simctl delete unavailable</code></pre></div>
+<p>To delete a Simulator that still works, use Xcode → Window → Devices and Simulators. Don't delete folders inside <code>CoreSimulator</code> by hand: Xcode keeps its own list of them.</p>
+
+<h2>Delete old iOS versions</h2>
+<p>Choose Xcode → Settings → Components. Under Other Installed Platforms, click the information button next to a version you don't test on, then Delete. Simulators on that version stop working until you download it again.</p>
+<p>From Terminal, this lists the versions, their sizes and their identifiers:</p>
+<div class="cmd"><pre><code>xcrun simctl runtime list</code></pre></div>
+<p>Then <code>xcrun simctl runtime delete</code> followed by an identifier deletes that one. Add <code>--dry-run</code> at the end to see what it would delete first.</p>
+
+<h2>Keep these</h2>
+<ul><li><strong>Archives of versions people still use.</strong> An archive holds the symbols that turn that version's crash reports into readable ones. Building the same code again doesn't give you the same archive. Open Window → Organizer to delete the ones you're sure about.</li>
+<li><strong>Simulators with data you need,</strong> such as a test account you set up by hand.</li>
+<li><strong>The <code>UserData</code> folder in <code>~/Library/Developer/Xcode</code>.</strong> Your Xcode settings are in there.</li></ul>
+
+<section class="app">
+<h2>Or let Detritus do it</h2>
+<p>Detritus is a free Mac app that does this sorting for you. Free Up takes Xcode's build files when the project is gone or they haven't been used in 30 days, Simulators that can't start any more, and old files for connected phones. It skips what Xcode is using right now.</p>
+<p>Old iOS versions, your own Simulators and your archives are never taken that way. They're on Xcode's page, for you to pick.</p>
+<picture><source srcset="/assets/shots/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/light-home.webp" width="2240" height="1800" alt="Detritus on Home: how much can go safely, with a line for each app."></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download for Mac</a>
+<p class="fine">Free · macOS 15+ · Apple silicon and Intel · <a href="/">See what it does</a></p>
+</section>
+
+<h2>More guides</h2>
+<ul class="more">
+<li><a href="/guides/mac-system-data/">System Data is huge on a developer's Mac</a></li>
+<li><a href="/guides/delete-node-modules/">Delete old node_modules folders</a></li>
+<li><a href="/guides/docker-disk-space/">Docker takes too much space</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>Tool names are trademarks of their owners. Visits to this site are counted anonymously, without cookies.</span><a href="/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

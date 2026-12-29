@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and delete old node_modules folders on a Mac</title>
+<meta name="description" content="Find every node_modules folder on your Mac with its size, know when it's safe to delete one, and get it back with one command.">
+<link rel="canonical" href="https://detritusapp.com/guides/delete-node-modules/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to find and delete old node_modules folders on a Mac">
+<meta property="og:description" content="Find every node_modules folder on your Mac with its size, know when it's safe to delete one, and get it back with one command.">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/guides/delete-node-modules/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download</a></div></header>
+
+<main><article>
+<h1>How to find and delete old node_modules folders</h1>
+<p class="lede">Every JavaScript project keeps its own copy of its packages, often hundreds of megabytes. For projects you've stopped working on, that's space you can take back.</p>
+<div class="short"><b>The short answer</b><ul>
+<li>It's safe to delete when the project has a <code>package.json</code> and a lockfile next to it.</li>
+<li>Your own code isn't in <code>node_modules</code>.</li>
+<li>One command, such as <code>npm ci</code>, brings it back.</li></ul></div>
+
+<h2>Find them all, largest first</h2>
+<p>In Terminal, go to the folder where you keep your projects. Change the name if yours is different:</p>
+<div class="cmd"><pre><code>cd ~/Projects</code></pre></div>
+<p>Then list every <code>node_modules</code> in it with its size. This only measures:</p>
+<div class="cmd"><pre><code>find . -name node_modules -type d -prune -exec du -sh {} + | sort -hr</code></pre></div>
+<p>Run it in your projects folder, not your whole home folder. Some apps and command-line tools have a <code>node_modules</code> of their own, and stop working without it.</p>
+
+<h2>Check that it's safe</h2>
+<p>Look in the project's folder for these two things:</p>
+<ul><li><strong><code>package.json</code></strong>, the list of what the project needs.</li>
+<li><strong>A lockfile</strong>, with the exact versions: <code>package-lock.json</code>, <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, <code>bun.lock</code> or <code>bun.lockb</code>. Where several projects share one repository, it can be in the top folder.</li></ul>
+<p>Without a lockfile, installing again can bring newer versions than the project was made with, and it may not run any more. Keep those.</p>
+<p>Also keep it if you changed a file inside <code>node_modules</code> by hand, or if the project uses private packages you can't download any more.</p>
+
+<h2>Delete one</h2>
+<p>Stop the project first if it's running. Then, with your project's name in place of <code>old-project</code>:</p>
+<div class="cmd"><pre><code>rm -rf old-project/node_modules</code></pre></div>
+<p>This doesn't go to the Trash, so read the line once more before you press Return. Keep quotes around a name with spaces: <code>rm -rf "my old project/node_modules"</code></p>
+<p>To go through many of them, <a href="https://github.com/voidcosmos/npkill">npkill</a> shows a list in Terminal where you pick with the arrow keys and delete with Space:</p>
+<div class="cmd"><pre><code>npx npkill</code></pre></div>
+
+<h2>Get it back</h2>
+<p>When you need the project again, run its install command in its folder:</p>
+<div class="table" role="region" aria-label="Which command brings the packages back" tabindex="0"><table>
+<thead><tr><th scope="col">Lockfile</th><th scope="col">Command</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>package-lock.json</code></th><td data-label="Command"><code>npm ci</code></td></tr>
+<tr><th scope="row"><code>yarn.lock</code></th><td data-label="Command"><code>yarn install</code></td></tr>
+<tr><th scope="row"><code>pnpm-lock.yaml</code></th><td data-label="Command"><code>pnpm install</code></td></tr>
+<tr><th scope="row"><code>bun.lock</code> or <code>bun.lockb</code></th><td data-label="Command"><code>bun install</code></td></tr>
+</tbody></table></div>
+
+<h2>Good to know</h2>
+<ul><li><strong>With pnpm you may get back less than the size says.</strong> Its projects share files with one store, so the space is only free once nothing uses them. <code>pnpm store prune</code> removes packages no project uses.</li>
+<li><strong>The folder's date isn't when you last worked on the project.</strong> It's roughly when packages were last installed. Go by when you last changed the code.</li>
+<li><strong>Build folders can go too.</strong> A Next.js site's <code>.next</code>, for example, is made again by the next build.</li></ul>
+
+<section class="app">
+<h2>Or let Detritus find them</h2>
+<p>Detritus is a free Mac app that lists your projects with the ones you haven't touched the longest first, and how much each one holds. It only offers a <code>node_modules</code> folder when there's a lockfile to bring it back from.</p>
+<p>You choose the projects and confirm. Free Up on Home and automatic cleaning never take a project's <code>node_modules</code>.</p>
+<picture><source srcset="/assets/shots/dark-projects.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/light-projects.webp" width="2240" height="1336" alt="Projects in Detritus: how much old projects hold, and when each was last worked on."></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download for Mac</a>
+<p class="fine">Free · macOS 15+ · Apple silicon and Intel · <a href="/">See what it does</a></p>
+</section>
+
+<h2>More guides</h2>
+<ul class="more">
+<li><a href="/guides/xcode-disk-space/">Xcode takes too much space</a></li>
+<li><a href="/guides/mac-system-data/">System Data is huge on a developer's Mac</a></li>
+<li><a href="/guides/docker-disk-space/">Docker takes too much space</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>Tool names are trademarks of their owners. Visits to this site are counted anonymously, without cookies.</span><a href="/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>
