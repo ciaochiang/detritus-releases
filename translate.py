@@ -67,6 +67,9 @@ def sitemap():
     links = "".join(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}"/>\n'
                     for code, url in versions + [("x-default", f"{SITE}/")])
     pages = "".join(f"  <url>\n    <loc>{url}</loc>\n{links}  </url>\n" for _, url in versions)
+    # The guides, in English only.
+    for guide in sorted((HERE / "guides").glob("*/index.html")):
+        pages += f"  <url>\n    <loc>{SITE}/guides/{guide.parent.name}/</loc>\n  </url>\n"
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{pages}</urlset>\n')
 
