@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detritus：清掉開發工具留下的檔案，拿回 Mac 的空間</title>
-<meta name="description" content="Detritus 是一款 Mac App，幫你清掉 Xcode、Docker、Claude Code、Node.js、Android Studio 和其他幾十種工具留下的檔案。刪除前會先問你一次，你寫的程式碼都會留著。">
+<title>Detritus｜專為開發者設計的 Mac 清理工具</title>
+<meta name="description" content="Xcode、Docker、Node.js、Claude Code 用久了，Mac 空間越來越少？Detritus 幫你清理幾十種開發工具留下的垃圾檔案，刪除前先確認，程式碼不受影響。">
 <meta property="og:title" content="Detritus">
-<meta property="og:description" content="Mac 空間被開發工具吃掉了？拿回來吧。">
+<meta property="og:description" content="Mac 空間不足？從開發工具開始清">
 <meta property="og:image" content="https://detritusapp.com/assets/og.png">
 <meta property="og:url" content="https://detritusapp.com/zh-tw/">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,6 +53,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 :lang(zh) h2,:lang(ja) h2{font-size:clamp(27px,3.2vw,40px)}
 :lang(zh) .tools h2,:lang(ja) .tools h2{font-size:15px}
 :lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+:lang(ja) .hero h1{max-width:none}
 :lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:640px){:lang(zh) h1,:lang(ja) h1{font-size:clamp(26px,7.6vw,32px)}:lang(zh) h1{word-break:normal}}
 
@@ -214,6 +215,12 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 .ui .r.in{padding-left:32px}.ui .r svg{width:20px;height:20px;flex:none}
 .stack .b{z-index:2;min-width:min(300px,80%)}
 @media(min-width:901px) and (max-width:1100px){.stack .b{position:relative;right:auto;bottom:auto;width:80%;margin:-40px 0 0 auto}}
+/* apps as Home shows them: a name, its size and a line as long as it */
+.ui.rows{display:grid;gap:24px}
+.ui.rows .row{display:grid;gap:9px;font-size:17px;font-weight:600}
+.ui.rows .row span{display:flex;justify-content:space-between;gap:12px}
+.ui.rows .row em{font-style:normal;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ui.rows .mark b{background:light-dark(#8E8F9C,#7F86A0)}.ui.rows .mark b:first-child{flex:none;height:8px;border-radius:4px}
 .ui.list{padding-block:16px}.ui.list .r:first-child{border-top:0}
 .promise.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.promise.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -223,43 +230,43 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="/assets/icon.png" alt="">Detritus</a>
-  <nav aria-label="網站選單"><a href="#ai">功能</a><a href="#tools">支援的工具</a><a href="#cli">終端機</a><details class="lang" id="lang"><summary aria-label="語言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>繁體中文</summary><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/zh-tw/" aria-current="page" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></nav>
+  <nav aria-label="網站選單"><a href="#ai">功能</a><a href="#tools">支援工具</a><a href="#cli">終端機</a><details class="lang" id="lang"><summary aria-label="語言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>繁體中文</summary><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/zh-tw/" aria-current="page" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></nav>
 </div></header>
 
 <section class="hero band" id="hero"><canvas class="bgc" id="heroBg" aria-hidden="true"></canvas><div class="wrap">
   <div class="hero-copy">
-    <h1>Mac 空間被開發工具吃掉了？拿回來吧。</h1>
-    <p class="lede">Xcode、Docker、Claude Code 和其他幾十種工具留下的檔案，Detritus 幫你清掉。你寫的程式碼都會留著。</p>
-    <p style="margin-top:28px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>下載 Mac 版</a></p>
-    <p class="fine">macOS 15 以上 · Apple 晶片和 Intel 都能用<br><!-- version -->版本 0.5.0 · <a href="https://github.com/ciaochiang/detritus-releases/releases/tag/v0.5.0">更新內容（英文）</a><!-- /version --></p>
+    <h1>Mac 空間不足？從開發工具開始清</h1>
+    <p class="lede">Xcode、Docker、Claude Code 用久了，會累積一堆用不到的檔案。Detritus 幫你找出來清掉，程式碼不受影響。</p>
+    <p style="margin-top:28px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>免費下載</a></p>
+    <p class="fine">需要 macOS 15 以上 · 支援 Apple 晶片與 Intel<br><!-- version -->版本 0.5.0 · <a href="https://github.com/ciaochiang/detritus-releases/releases/tag/v0.5.0">更新內容（英文）</a><!-- /version --></p>
   </div>
 </div><div class="hero-band"><div class="wall" aria-hidden="true"><i style="--c:var(--w1);left:-8%;top:8%;width:62%;transform:rotate(-14deg)"></i><i style="--c:var(--w2);left:30%;top:-6%;width:52%;transform:rotate(-14deg)"></i><i style="--c:var(--w3);left:8%;top:52%;width:46%;transform:rotate(-14deg)"></i><i style="--c:var(--w4);left:52%;top:40%;width:58%;transform:rotate(-14deg)"></i><i style="--c:var(--w5);left:66%;top:78%;width:36%;transform:rotate(-14deg)"></i></div><div class="bigwin"><div class="win full"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/zh-tw/light-home.webp" width="2240" height="1800" alt="Detritus 的首頁：39 GB 可以放心清掉，每個 App 各佔一行，最下面是「自動清理」。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/zh-tw/dark-home.webp" width="2240" height="1800" alt="深色模式的 Detritus 首頁。"></div></div></div></section>
 
 <section class="tools" id="tools" aria-labelledby="toolsH">
-  <h2 id="toolsH">支援你平常在用的開發工具</h2>
+  <h2 id="toolsH">支援你常用的開發工具</h2>
   <div class="slots" id="slots"></div>
   <p class="more"><span id="toolCount">還有更多</span><span class="sr" id="toolList"></span></p>
 </section>
 
 <section class="feat band" id="ai"><div class="wrap">
   <div class="copy">
-    <div class="kick"><i class="mark" style="--bar:22px;--d:0.10s" aria-hidden="true"><b></b><b></b><b></b></i>AI 寫程式工具</div>
-    <h2>AI 工具也會留下一堆檔案。</h2>
-    <p class="lede">Claude Code、Codex、Cursor 的 agent 這些工具很常更新，舊版本可能越積越多。Detritus 會清掉舊版本，還有 Claude 和 Codex App 的暫存檔。</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>對話、設定和登入資料都不會動。</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>你在用的版本會留著，還在跑的也會。</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>AI 工具複製出來的專案也看得到，裡面的 build files 也可以清。</span></li></ul>
+    <div class="kick"><i class="mark" style="--bar:22px;--d:0.10s" aria-hidden="true"><b></b><b></b><b></b></i>AI 開發工具</div>
+    <h2>AI 工具的舊版本，一起清掉</h2>
+    <p class="lede">Claude Code、Codex、Cursor agent 更新頻繁，舊版本常常留在硬碟裡。Detritus 會一起清理，連 Claude 和 Codex App 的暫存檔也不放過。</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>不碰對話紀錄、設定和登入資訊</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>保留目前使用和執行中的版本</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>AI 工具複製的專案也會列出來，方便清理 build files</span></li></ul>
   </div>
-  <div class="pic"><div class="ui" role="img" aria-label="「AI 寫程式工具」頁面的範例：1.24 GB 可以放心清掉。">
-    <div class="t"><span class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4c.9 4.700 2.300 6.100 7 7-4.700.9-6.100 2.300-7 7-.9-4.700-2.300-6.100-7-7 4.700-.9 6.100-2.300 7-7ZM18.500 2c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500ZM18.500 15c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500Z"/></svg></span>AI 寫程式工具</div>
-    <div class="panel"><div class="big"><span><b>1.24 GB</b><span>可以放心清掉</span></span><span class="btn">清理</span></div><div class="r"><span>Older Claude Code versions</span><em>630 MB</em></div><div class="r"><span>Older Codex versions</span><em>480 MB</em></div><div class="r"><span>Codex temporary files</span><em>130 MB</em></div></div>
+  <div class="pic"><div class="ui rows" role="img" aria-label="首頁範例：Claude Code 630 MB、Codex 610 MB，各有一條代表大小的線。">
+    <div class="row"><span>Claude Code<em>630 MB</em></span><i class="mark" style="--bar:78%;--d:0.30s" aria-hidden="true"><b></b><b></b><b></b></i></div>
+    <div class="row"><span>Codex<em>610 MB</em></span><i class="mark" style="--bar:75%;--d:0.90s" aria-hidden="true"><b></b><b></b><b></b></i></div>
   </div></div>
 </div></section>
 
 <section class="feat flip band" id="automatic"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:0.45s" aria-hidden="true"><b></b><b></b><b></b></i>自動清理</div>
-    <h2>打開之後，就不用管了。</h2>
-    <p class="lede">只有一個開關，其他都不用設定。Mac 快滿的時候，Detritus 會自動刪掉舊的 build files 和開發工具以前下載的檔案，刪到空間夠用為止，再通知你清掉了多少。</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i><span>空間還夠的時候，什麼都不會刪。</span></li><li><i class="mark" style="--bar:12px;--d:1.25s" aria-hidden="true"><b></b><b></b><b></b></i><span>舊檔案清完還是不夠，才會清你正在做的專案的 build files。下次 build 時會再產生。</span></li><li><i class="mark" style="--bar:12px;--d:1.40s" aria-hidden="true"><b></b><b></b><b></b></i><span>你的程式碼、Docker，還有打開中的 App 在用的東西，都不會動。</span></li></ul>
+    <h2>空間快滿時，自動幫你清</h2>
+    <p class="lede">開啟「自動清理」就好，不用其他設定。Mac 空間不足時，Detritus 會刪除舊的 build files 和開發工具下載的舊檔案，直到空間足夠，再通知你清掉了多少。</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i><span>空間充足時，不會刪除任何檔案</span></li><li><i class="mark" style="--bar:12px;--d:1.25s" aria-hidden="true"><b></b><b></b><b></b></i><span>舊檔案不夠清時，才會清理進行中專案的 build files，下次 build 會重新產生</span></li><li><i class="mark" style="--bar:12px;--d:1.40s" aria-hidden="true"><b></b><b></b><b></b></i><span>不會刪除程式碼、Docker 資料，或執行中 App 正在使用的檔案</span></li></ul>
   </div>
   <div>
     <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/zh-tw/light-auto.webp" width="1360" height="438" alt="設定的「自動」頁面：「自動清理」的開關，和一句說明。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/zh-tw/dark-auto.webp" width="1360" height="438" alt="深色模式的「自動」設定頁面。"></div>
@@ -268,21 +275,21 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 
 <section class="feat band" id="safe"><div class="wrap">
   <div class="copy">
-    <div class="kick"><i class="mark" style="--bar:22px;--d:0.90s" aria-hidden="true"><b></b><b></b><b></b></i>放心用</div>
-    <h2>刪除前先問你，程式碼都會留著。</h2>
-    <p class="lede">不用搞懂每個檔案是什麼。「清理」只會刪掉開發工具自己會再產生的東西，刪除前也會先問你一次。</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:1.70s" aria-hidden="true"><b></b><b></b><b></b></i><span>App 正在用的東西不會刪。</span></li><li><i class="mark" style="--bar:12px;--d:2.15s" aria-hidden="true"><b></b><b></b><b></b></i><span>Go、Rust 和 Flutter 專案還在用的檔案，就算很久以前下載的也會留著。</span></li><li><i class="mark" style="--bar:12px;--d:2.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>想留著的項目，按右鍵選「加入保留清單」就好。</span></li></ul>
+    <div class="kick"><i class="mark" style="--bar:22px;--d:0.90s" aria-hidden="true"><b></b><b></b><b></b></i>安全</div>
+    <h2>刪除前先確認，程式碼不受影響</h2>
+    <p class="lede">看不懂檔案的用途也沒關係。「清理」只會刪除開發工具能重新產生的檔案，刪除前也會先跟你確認。</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:1.70s" aria-hidden="true"><b></b><b></b><b></b></i><span>App 正在使用的檔案不會刪除</span></li><li><i class="mark" style="--bar:12px;--d:2.15s" aria-hidden="true"><b></b><b></b><b></b></i><span>Go、Rust、Flutter 專案還在用的舊檔案會保留</span></li><li><i class="mark" style="--bar:12px;--d:2.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>在項目上按右鍵，就能加入保留清單</span></li></ul>
   </div>
   <div class="pop">
-    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/zh-tw/light-confirm.webp" width="1040" height="1076" alt="清理前的確認視窗：要刪掉 39 GB，九個 App 各佔一行。你寫的程式碼都會留著。可以選「取消」或「刪除」。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/zh-tw/dark-confirm.webp" width="1040" height="1076" alt="深色模式的確認視窗。"></div>
+    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/zh-tw/light-confirm.webp" width="1040" height="1076" alt="清理前的確認視窗：要刪掉 39 GB，每個 App 各佔一行。你寫的程式碼都會留著。可以選「取消」或「刪除」。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/zh-tw/dark-confirm.webp" width="1040" height="1076" alt="深色模式的確認視窗。"></div>
   </div>
 </div></section>
 
 <section class="feat flip band" id="apps"><div class="wrap">
   <div class="copy">
-    <div class="kick"><i class="mark" style="--bar:22px;--d:1.35s" aria-hidden="true"><b></b><b></b><b></b></i>App 和專案</div>
-    <h2>空間用到哪去了，一看就知道。</h2>
-    <p class="lede">每個 App 都有自己的頁面，看得到哪些可以放心清掉。比較大的項目，像是舊的 iOS 版本，可以一個一個選。每個專案也看得到 build files 佔了多少，好幾個月沒動的排在最前面。</p>
+    <div class="kick"><i class="mark" style="--bar:22px;--d:1.35s" aria-hidden="true"><b></b><b></b><b></b></i>App 與專案</div>
+    <h2>空間被誰佔走，一目了然</h2>
+    <p class="lede">每個 App 都有專屬頁面，列出可以放心清掉的檔案。舊版 iOS 這類特別佔空間的項目，可以逐項選擇。專案也會列出 build files 的大小，好幾個月沒動的排最前面。</p>
   </div>
   <div class="stack">
     <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/zh-tw/light-projects.webp" width="2240" height="1336" alt="專案頁面：掃描了一個檔案夾，舊專案佔了 5.5 GB，每個專案都寫著上次改動的時間。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/zh-tw/dark-projects.webp" width="2240" height="1336" alt="深色模式的專案頁面。"></div>
@@ -293,8 +300,8 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 <section class="feat band" id="cli"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:1.80s" aria-hidden="true"><b></b><b></b><b></b></i>終端機</div>
-    <h2>習慣用終端機？規則一樣。</h2>
-    <p class="lede">用 detritus 指令，就能在終端機裡掃描、列出和清理。規則跟 App 一樣，保留清單裡的東西也不會動。</p>
+    <h2>習慣用終端機？也可以</h2>
+    <p class="lede">用 detritus 指令就能掃描、列出和清理。規則和 App 相同，保留清單裡的項目不會刪除。</p>
     <div class="copy-row"><code id="brew">brew install ciaochiang/tap/detritus</code><button type="button" id="copyBrew" aria-label="拷貝" title="拷貝"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button></div>
   </div>
   <div class="term" aria-label="終端機範例"><div class="bar"><i></i><i></i><i></i></div><pre><span class="p">$</span> detritus scan
@@ -305,8 +312,10 @@ footer .give,.support a{color:var(--ink);font-weight:600}
    4.2 GB  Docker
    3.5 GB  Flutter
   1.66 GB  Python
-  1.24 GB  AI coding tools
-   930 MB  Code editors
+   630 MB  Claude Code
+   620 MB  VS Code
+   610 MB  Codex
+   310 MB  JetBrains
    1.4 GB  Other tools
 
 <span class="p">$</span> detritus clean
@@ -316,21 +325,21 @@ Delete? [y/N] <span class="p">y</span>
 </div></section>
 
 <section class="band"><div class="wrap promise four">
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.25s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>資料都留在你的 Mac</h3><p>不用註冊帳號，也不會追蹤你。只有檢查更新，或你自己傳送意見回饋時，才會連上網路。</p></div>
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.70s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>在選單列就能清</h3><p>不用打開視窗，就能看到可以清掉多少，直接清理。</p></div>
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.35s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>空間馬上回來</h3><p>直接刪除，不會先丟到垃圾桶，所以空間馬上就能用。</p></div>
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>很省電</h3><p>視窗開著放在那裡，也幾乎不耗電。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.25s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>資料不離開你的 Mac</h3><p>不用註冊帳號，也不追蹤使用行為。只有檢查更新和傳送意見回饋時才會連網。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.70s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>選單列直接清</h3><p>不用打開視窗，就能查看可以清掉多少空間，直接清理。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.35s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>馬上多出空間</h3><p>檔案直接刪除，不會先移到垃圾桶，空間立刻就能用。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>幾乎不耗電</h3><p>視窗一直開著也沒問題。</p></div>
 </div></section>
 
 <section class="end band"><div class="wrap">
   <img class="end-icon" src="/assets/icon.png" width="96" height="96" alt="">
-  <h2>把空間拿回來吧。</h2>
-  <p class="lede">先看看有哪些可以清，再按「清理」和「刪除」就好。</p>
-  <p style="margin-top:26px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>下載 Mac 版</a></p>
-  <p class="support">Detritus 是免費的。如果有幫到你，歡迎<a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助我們</a>。</p>
+  <h2>把空間還給你的 Mac</h2>
+  <p class="lede">先看看可以清掉哪些檔案，確認後再刪除。</p>
+  <p style="margin-top:26px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>免費下載</a></p>
+  <p class="support">Detritus 免費使用。覺得好用的話，歡迎<a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助支持</a>。</p>
 </div></section>
 
-<footer><div class="wrap"><span>做給用 Mac 寫程式的人。工具名稱是各公司的商標。網站瀏覽次數和 App 檢查更新的次數只會匿名統計，不使用 cookie。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助 Detritus</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">傳送意見回饋</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">所有版本</a></span></div></footer>
+<footer><div class="wrap"><span>專為 Mac 開發者設計。各工具名稱為其所屬公司的商標。本站瀏覽次數與 App 檢查更新次數僅以匿名方式統計，不使用 cookie。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助 Detritus</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">傳送意見回饋</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">所有版本</a></span></div></footer>
 
 <dialog class="fb" id="feedback" aria-labelledby="fbTitle"><form id="fbForm" novalidate>
   <div id="fbPick">
@@ -350,7 +359,7 @@ Delete? [y/N] <span class="p">y</span>
   </div>
   <div id="fbSent" hidden>
     <h2>收到了<span>謝謝你</span></h2>
-    <p class="line" style="font-size:15px;margin-top:12px">你寫的內容已經直接送到開發者手上。</p>
+    <p class="line" style="font-size:15px;margin-top:12px">已直接送到開發者手上。</p>
   </div>
   <p class="line" id="fbLine" aria-live="polite"></p>
   <div class="row"><button type="button" id="fbCancel">取消</button><button type="submit" class="go" id="fbGo">繼續</button></div>
@@ -363,7 +372,7 @@ const root=document.documentElement;
 /* text */
 const T={
   toolList:list=>`：${list.join('、')}。`,
-  toolCount:n=>`支援 ${n} 種工具，還在增加`,
+  toolCount:n=>`支援 ${n} 款工具，持續增加中`,
   copy:'拷貝',copied:'已拷貝',copyByHand:'請選取指令來拷貝',
   kinds:{bug:['回報問題','遇到什麼狀況？'],idea:['建議','希望 Detritus 能做什麼？'],question:['想問問題','想問什麼？']},
   ask:'想跟我們說什麼？',onlyThis:'只會送出你寫的內容，不用帳號，也不用留 email。',

@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detritus - 開発ツールが残したファイルを消して、Macの空き容量を増やす</title>
-<meta name="description" content="Detritusは、Xcode、Docker、Claude Code、Node.js、Android Studioなど数十種類のツールが残したファイルを消して、空き容量を増やすMacアプリです。削除する前に一度確認します。自分のコードはそのまま残ります。">
+<title>Detritus｜開発者のためのMacクリーンアップアプリ</title>
+<meta name="description" content="Xcode、Docker、Node.js、Claude Codeなど、数十種類の開発ツールがためこんだ不要なファイルを削除して、Macの空き容量を増やします。削除前に確認でき、自分のコードはそのまま残ります。">
 <meta property="og:title" content="Detritus">
-<meta property="og:description" content="Macの容量、開発ツールに取られていませんか？">
+<meta property="og:description" content="Macのストレージ、開発ツールで埋まっていませんか？">
 <meta property="og:image" content="https://detritusapp.com/assets/og.png">
 <meta property="og:url" content="https://detritusapp.com/ja/">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,6 +53,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 :lang(zh) h2,:lang(ja) h2{font-size:clamp(27px,3.2vw,40px)}
 :lang(zh) .tools h2,:lang(ja) .tools h2{font-size:15px}
 :lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+:lang(ja) .hero h1{max-width:none}
 :lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:640px){:lang(zh) h1,:lang(ja) h1{font-size:clamp(26px,7.6vw,32px)}:lang(zh) h1{word-break:normal}}
 
@@ -214,6 +215,12 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 .ui .r.in{padding-left:32px}.ui .r svg{width:20px;height:20px;flex:none}
 .stack .b{z-index:2;min-width:min(300px,80%)}
 @media(min-width:901px) and (max-width:1100px){.stack .b{position:relative;right:auto;bottom:auto;width:80%;margin:-40px 0 0 auto}}
+/* apps as Home shows them: a name, its size and a line as long as it */
+.ui.rows{display:grid;gap:24px}
+.ui.rows .row{display:grid;gap:9px;font-size:17px;font-weight:600}
+.ui.rows .row span{display:flex;justify-content:space-between;gap:12px}
+.ui.rows .row em{font-style:normal;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ui.rows .mark b{background:light-dark(#8E8F9C,#7F86A0)}.ui.rows .mark b:first-child{flex:none;height:8px;border-radius:4px}
 .ui.list{padding-block:16px}.ui.list .r:first-child{border-top:0}
 .promise.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.promise.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -228,15 +235,15 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 
 <section class="hero band" id="hero"><canvas class="bgc" id="heroBg" aria-hidden="true"></canvas><div class="wrap">
   <div class="hero-copy">
-    <h1>Macの容量、開発ツールに取られていませんか？</h1>
-    <p class="lede">Xcode、Docker、Claude Codeなど、数十種類のツールが残したファイルを消して、空き容量を増やします。自分のコードはそのまま残ります。</p>
-    <p style="margin-top:28px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Mac版をダウンロード</a></p>
+    <h1>Macのストレージ、開発ツールで埋まっていませんか？</h1>
+    <p class="lede">XcodeやDocker、Claude Codeを使っていると、不要なファイルがたまっていきます。Detritusがまとめて見つけて削除します。自分のコードはそのまま残ります。</p>
+    <p style="margin-top:28px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>無料でダウンロード</a></p>
     <p class="fine">macOS 15以降 · Appleシリコン、Intel対応<br><!-- version -->バージョン0.5.0 · <a href="https://github.com/ciaochiang/detritus-releases/releases/tag/v0.5.0">新機能（英語）</a><!-- /version --></p>
   </div>
 </div><div class="hero-band"><div class="wall" aria-hidden="true"><i style="--c:var(--w1);left:-8%;top:8%;width:62%;transform:rotate(-14deg)"></i><i style="--c:var(--w2);left:30%;top:-6%;width:52%;transform:rotate(-14deg)"></i><i style="--c:var(--w3);left:8%;top:52%;width:46%;transform:rotate(-14deg)"></i><i style="--c:var(--w4);left:52%;top:40%;width:58%;transform:rotate(-14deg)"></i><i style="--c:var(--w5);left:66%;top:78%;width:36%;transform:rotate(-14deg)"></i></div><div class="bigwin"><div class="win full"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/ja/light-home.webp" width="2240" height="1800" alt="Detritusのホーム画面。39 GBは消しても大丈夫と表示され、アプリごとの内訳が並び、いちばん下に「自動で空き容量を増やす」があります。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/ja/dark-home.webp" width="2240" height="1800" alt="Detritusのホーム画面（ダークモード）。"></div></div></div></section>
 
 <section class="tools" id="tools" aria-labelledby="toolsH">
-  <h2 id="toolsH">いつもの開発ツールに対応しています</h2>
+  <h2 id="toolsH">普段使っている開発ツールに対応</h2>
   <div class="slots" id="slots"></div>
   <p class="more"><span id="toolCount">ほかにもいろいろ</span><span class="sr" id="toolList"></span></p>
 </section>
@@ -244,22 +251,22 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 <section class="feat band" id="ai"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:0.10s" aria-hidden="true"><b></b><b></b><b></b></i>AIコーディングツール</div>
-    <h2>AIツールのファイルも、たまっていきます</h2>
-    <p class="lede">Claude Code、Codex、Cursorのエージェントなどはアップデートが多く、古いバージョンがたまることがあります。Detritusは、そうした古いバージョンと、Claudeアプリ・Codexアプリの一時ファイルを消します。</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>チャット、設定、ログイン情報には触りません。</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>今使っているバージョンと、実行中のバージョンは残します。</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>AIツールが作ったプロジェクトのコピーも一覧に出るので、そのビルドファイルも消せます。</span></li></ul>
+    <h2>AIツールの古いバージョンもすっきり</h2>
+    <p class="lede">Claude Code、Codex、Cursorのエージェントなどはアップデートが多く、古いバージョンがたまりがちです。ClaudeアプリやCodexアプリの一時ファイルとあわせて、まとめて削除できます。</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>チャット、設定、ログイン情報には触れません</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>使用中・実行中のバージョンは残します</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>AIツールが作ったプロジェクトのコピーも表示。ビルドファイルを削除できます</span></li></ul>
   </div>
-  <div class="pic"><div class="ui" role="img" aria-label="「AIコーディングツール」のページの例。1.24 GBは消しても大丈夫です。">
-    <div class="t"><span class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4c.9 4.700 2.300 6.100 7 7-4.700.9-6.100 2.300-7 7-.9-4.700-2.300-6.100-7-7 4.700-.9 6.100-2.300 7-7ZM18.500 2c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500ZM18.500 15c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500Z"/></svg></span>AIコーディングツール</div>
-    <div class="panel"><div class="big"><span><b>1.24 GB</b><span>消しても大丈夫です</span></span><span class="btn">空き容量を増やす</span></div><div class="r"><span>Older Claude Code versions</span><em>630 MB</em></div><div class="r"><span>Older Codex versions</span><em>480 MB</em></div><div class="r"><span>Codex temporary files</span><em>130 MB</em></div></div>
+  <div class="pic"><div class="ui rows" role="img" aria-label="ホーム画面の例。Claude Codeは630 MB、Codexは610 MBで、サイズに応じた長さの線が付いています。">
+    <div class="row"><span>Claude Code<em>630 MB</em></span><i class="mark" style="--bar:78%;--d:0.30s" aria-hidden="true"><b></b><b></b><b></b></i></div>
+    <div class="row"><span>Codex<em>610 MB</em></span><i class="mark" style="--bar:75%;--d:0.90s" aria-hidden="true"><b></b><b></b><b></b></i></div>
   </div></div>
 </div></section>
 
 <section class="feat flip band" id="automatic"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:0.45s" aria-hidden="true"><b></b><b></b><b></b></i>自動で空き容量を増やす</div>
-    <h2>オンにしたら、あとはおまかせ。</h2>
-    <p class="lede">スイッチをオンにするだけ。細かい設定はいりません。Macの空き容量が少なくなると、古いビルドファイルや、開発ツールが以前ダウンロードしたファイルを、十分な空きができるまで削除します。どれだけ空いたかは通知でお知らせします。</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i><span>空き容量が足りている間は、何も削除しません。</span></li><li><i class="mark" style="--bar:12px;--d:1.25s" aria-hidden="true"><b></b><b></b><b></b></i><span>古いファイルだけでは足りないときは、作業中のプロジェクトのビルドファイルも削除することがあります。次にビルドすると、また作られます。</span></li><li><i class="mark" style="--bar:12px;--d:1.40s" aria-hidden="true"><b></b><b></b><b></b></i><span>自分のコード、Docker、起動中のアプリが使っているものには触りません。</span></li></ul>
+    <h2>空き容量が減ったら、自動で削除</h2>
+    <p class="lede">スイッチをオンにするだけで、面倒な設定はありません。Macの空き容量が少なくなると、古いビルドファイルや、開発ツールが以前ダウンロードしたファイルを、十分な空きができるまで削除します。空いた容量は通知でお知らせします。</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i><span>空き容量が十分なときは、何も削除しません</span></li><li><i class="mark" style="--bar:12px;--d:1.25s" aria-hidden="true"><b></b><b></b><b></b></i><span>それでも足りないときだけ、作業中のプロジェクトのビルドファイルも削除します（次のビルドで再生成されます）</span></li><li><i class="mark" style="--bar:12px;--d:1.40s" aria-hidden="true"><b></b><b></b><b></b></i><span>自分のコード、Docker、起動中のアプリが使っているファイルは削除しません</span></li></ul>
   </div>
   <div>
     <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/ja/light-auto.webp" width="1360" height="438" alt="設定の「自動」タブ。「自動で空き容量を増やす」のスイッチと、短い説明があります。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/ja/dark-auto.webp" width="1360" height="438" alt="設定の「自動」タブ（ダークモード）。"></div>
@@ -268,21 +275,21 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 
 <section class="feat band" id="safe"><div class="wrap">
   <div class="copy">
-    <div class="kick"><i class="mark" style="--bar:22px;--d:0.90s" aria-hidden="true"><b></b><b></b><b></b></i>安心して使えます</div>
-    <h2>削除する前に一度確認。コードはそのまま。</h2>
-    <p class="lede">どれが何のファイルか、わからなくても大丈夫です。「空き容量を増やす」で消えるのは、ツールが自動で作り直すものだけ。削除する前に、一度確認します。</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:1.70s" aria-hidden="true"><b></b><b></b><b></b></i><span>アプリが今使っているものは消しません。</span></li><li><i class="mark" style="--bar:12px;--d:2.15s" aria-hidden="true"><b></b><b></b><b></b></i><span>Go、Rust、Flutterのプロジェクトがまだ使っているものは、ずっと前にダウンロードしたものでも残します。</span></li><li><i class="mark" style="--bar:12px;--d:2.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>残しておきたいものは、右クリックして「常に残す」を選ぶだけです。</span></li></ul>
+    <div class="kick"><i class="mark" style="--bar:22px;--d:0.90s" aria-hidden="true"><b></b><b></b><b></b></i>安心設計</div>
+    <h2>削除前に確認、コードはそのまま</h2>
+    <p class="lede">ファイルの中身がわからなくても大丈夫です。「空き容量を増やす」で削除するのは、開発ツールが自動で作り直せるものだけ。削除前に確認画面が表示されます。</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:1.70s" aria-hidden="true"><b></b><b></b><b></b></i><span>アプリが使用中のファイルは削除しません</span></li><li><i class="mark" style="--bar:12px;--d:2.15s" aria-hidden="true"><b></b><b></b><b></b></i><span>Go、Rust、Flutterのプロジェクトで使っているファイルは、古くても残します</span></li><li><i class="mark" style="--bar:12px;--d:2.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>残したいものは、右クリックで「常に残す」に</span></li></ul>
   </div>
   <div class="pop">
-    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/ja/light-confirm.webp" width="1040" height="1076" alt="削除前の確認画面。39 GBを削除します。9つのアプリの内訳が並んでいます。自分のコードはそのまま残ります。「キャンセル」か「削除」を選べます。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/ja/dark-confirm.webp" width="1040" height="1076" alt="確認画面（ダークモード）。"></div>
+    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/ja/light-confirm.webp" width="1040" height="1076" alt="削除前の確認画面。39 GBを削除しますか？と表示され、アプリごとの内訳が並んでいます。自分のコードはそのまま残ります。「キャンセル」か「削除」を選べます。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/ja/dark-confirm.webp" width="1040" height="1076" alt="確認画面（ダークモード）。"></div>
   </div>
 </div></section>
 
 <section class="feat flip band" id="apps"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:1.35s" aria-hidden="true"><b></b><b></b><b></b></i>アプリとプロジェクト</div>
-    <h2>何が容量を使っているか、すぐわかる</h2>
-    <p class="lede">アプリごとのページで、消しても大丈夫なものがわかります。古いバージョンのiOSのような大きなものは、ひとつずつ選べます。プロジェクトごとのビルドファイルは、何か月も触っていないプロジェクトから順に並びます。</p>
+    <h2>何が容量を使っているか、ひと目でわかる</h2>
+    <p class="lede">アプリごとに、消しても大丈夫なファイルを確認できます。古いバージョンのiOSなど、サイズの大きいものは個別に選べます。プロジェクトのビルドファイルも、何か月も触っていないプロジェクトから順に表示します。</p>
   </div>
   <div class="stack">
     <div class="shot"><img loading="lazy" decoding="async" class="lt" src="/assets/shots/ja/light-projects.webp" width="2240" height="1336" alt="プロジェクトの画面。スキャンしたフォルダと、古いプロジェクトの5.5 GB、それぞれ最後に作業した時期が並んでいます。"><img loading="lazy" decoding="async" class="dkimg" src="/assets/shots/ja/dark-projects.webp" width="2240" height="1336" alt="プロジェクトの画面（ダークモード）。"></div>
@@ -293,8 +300,8 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 <section class="feat band" id="cli"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:1.80s" aria-hidden="true"><b></b><b></b><b></b></i>コマンドライン</div>
-    <h2>ターミナル派の方にも。消すものの基準は、アプリと同じです。</h2>
-    <p class="lede">detritusコマンドを使えば、スキャン、一覧表示、削除がターミナルからできます。基準はアプリと同じなので、「常に残す」にしたものは消しません。</p>
+    <h2>ターミナルからも使えます</h2>
+    <p class="lede">detritusコマンドで、スキャン、一覧表示、削除ができます。削除の基準はアプリと同じで、「常に残す」にした項目は削除しません。</p>
     <div class="copy-row"><code id="brew">brew install ciaochiang/tap/detritus</code><button type="button" id="copyBrew" aria-label="コピー" title="コピー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button></div>
   </div>
   <div class="term" aria-label="ターミナルでの実行例"><div class="bar"><i></i><i></i><i></i></div><pre><span class="p">$</span> detritus scan
@@ -305,8 +312,10 @@ footer .give,.support a{color:var(--ink);font-weight:600}
    4.2 GB  Docker
    3.5 GB  Flutter
   1.66 GB  Python
-  1.24 GB  AI coding tools
-   930 MB  Code editors
+   630 MB  Claude Code
+   620 MB  VS Code
+   610 MB  Codex
+   310 MB  JetBrains
    1.4 GB  Other tools
 
 <span class="p">$</span> detritus clean
@@ -316,21 +325,21 @@ Delete? [y/N] <span class="p">y</span>
 </div></section>
 
 <section class="band"><div class="wrap promise four">
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.25s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>データはMacの中だけ</h3><p>アカウント登録は不要で、トラッキングもしません。インターネットにつなぐのは、アップデートを確認するときと、フィードバックを送るときだけです。</p></div>
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.70s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>メニューバーからすぐに</h3><p>ウインドウを開かなくても、どれだけ消せるかを確認して、そのまま空き容量を増やせます。</p></div>
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.35s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>すぐに空きが増える</h3><p>ゴミ箱には入れずに完全に削除するので、空いた容量をすぐに使えます。</p></div>
-  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>Macに負担をかけない</h3><p>ウインドウを開いたままでも、電力はほとんど使いません。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.25s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>データはMacの中だけ</h3><p>アカウント登録は不要で、利用状況の追跡もしません。通信するのは、アップデートの確認時とフィードバックの送信時だけです。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:2.70s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>メニューバーからすぐ使える</h3><p>ウインドウを開かずに、どれだけ消せるかを確認して、そのまま空き容量を増やせます。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.35s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>すぐに空き容量が増える</h3><p>ゴミ箱を経由せず完全に削除するので、空いた容量をすぐに使えます。</p></div>
+  <div><div class="glyph"><i class="mark" style="--bar:22px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i></div><h3>バッテリーにやさしい</h3><p>ウインドウを開いたままでも、電力はほとんど使いません。</p></div>
 </div></section>
 
 <section class="end band"><div class="wrap">
   <img class="end-icon" src="/assets/icon.png" width="96" height="96" alt="">
-  <h2>Macの空き容量を増やしませんか？</h2>
-  <p class="lede">消せるものを確認して、2回クリックするだけです。</p>
-  <p style="margin-top:26px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Mac版をダウンロード</a></p>
-  <p class="support">Detritusは無料です。お役に立てたら、<a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">開発を支援</a>していただけるとうれしいです。</p>
+  <h2>Macのストレージに、余裕を</h2>
+  <p class="lede">消せるものを確認して、2クリックで完了です。</p>
+  <p style="margin-top:26px"><a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>無料でダウンロード</a></p>
+  <p class="support">Detritusは無料です。気に入ったら、<a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">開発を応援</a>していただけるとうれしいです。</p>
 </div></section>
 
-<footer><div class="wrap"><span>Macで開発する人のためのアプリです。ツール名は各社の商標です。このサイトのアクセス数と、アプリのアップデート確認の回数は、Cookieを使わず匿名で集計しています。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">Detritusを支援</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">フィードバックを送る</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">すべてのバージョン</a></span></div></footer>
+<footer><div class="wrap"><span>Macで開発する人のためのアプリです。記載のツール名は各社の商標です。サイトのアクセス数とアプリのアップデート確認回数は、Cookieを使わず匿名で集計しています。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">Detritusを応援</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">フィードバックを送る</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">すべてのバージョン</a></span></div></footer>
 
 <dialog class="fb" id="feedback" aria-labelledby="fbTitle"><form id="fbForm" novalidate>
   <div id="fbPick">
@@ -363,7 +372,7 @@ const root=document.documentElement;
 /* text */
 const T={
   toolList:list=>`：${list.join('、')}。`,
-  toolCount:n=>`${n}種類のツールに対応。これからも増えます。`,
+  toolCount:n=>`${n}種類のツールに対応（順次追加中）`,
   copy:'コピー',copied:'コピーしました',copyByHand:'コマンドを選択してコピーしてください',
   kinds:{bug:['不具合','何が起きましたか？'],idea:['アイデア','Detritusにどうしてほしいですか？'],question:['質問','何を知りたいですか？']},
   ask:'何でも聞かせてください',onlyThis:'送信されるのは、書いた内容だけです。アカウントもメールアドレスも不要です。',
