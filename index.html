@@ -10,6 +10,11 @@
 <meta property="og:image" content="https://detritusapp.com/assets/og.png">
 <meta property="og:url" content="https://detritusapp.com/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://detritusapp.com/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="alternate" type="application/rss+xml" title="Detritus updates" href="appcast.xml">
 <style>
@@ -41,6 +46,15 @@ p{margin:0 0 14px}
 .fine a{color:var(--soft)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 
+/* Chinese and Japanese: no tightened letters, lines a little further apart, and no line that breaks inside a word */
+:lang(zh) :is(h1,h2),:lang(ja) :is(h1,h2){letter-spacing:0;line-height:1.22}
+:lang(zh) h1,:lang(ja) h1{font-size:clamp(32px,4.8vw,56px)}
+:lang(zh) h2,:lang(ja) h2{font-size:clamp(27px,3.2vw,40px)}
+:lang(zh) .tools h2,:lang(ja) .tools h2{font-size:15px}
+:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:640px){:lang(zh) h1,:lang(ja) h1{font-size:clamp(26px,7.6vw,32px)}:lang(zh) h1{word-break:normal}}
+
 /* top bar */
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
@@ -50,7 +64,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .top nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 12px;border-radius:999px}
 .top nav a:hover{color:var(--ink)}
 .top nav .get{background:var(--accent);color:var(--onAccent);font-weight:600;padding:9px 16px}
-@media(max-width:640px){.top nav a:not(.get){display:none}}
+@media(max-width:640px){.top nav>a:not(.get){display:none}}
+
+/* language choice */
+.lang{position:relative}
+.lang summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--soft);font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{color:var(--ink)}
+.lang summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang summary svg{width:17px;height:17px;flex:none}
+.lang ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;min-width:168px;background:light-dark(#FBF9F6,#1A1E34);border:1px solid var(--rule);border-radius:14px;box-shadow:0 16px 40px light-dark(rgba(60,40,20,.18),rgba(0,0,0,.5))}
+.top nav .lang li a{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);padding:9px 12px;border-radius:9px}
+.top nav .lang li a:hover{background:var(--rule)}
+.lang li a[aria-current]::after{content:"";width:9px;height:5px;border:solid var(--ink);border-width:0 0 1.8px 1.8px;transform:translateY(-2px) rotate(-45deg)}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 0% 0%,var(--glowA),transparent 70%),radial-gradient(60% 80% at 100% 100%,var(--glowB),transparent 70%),var(--bg)}
@@ -196,7 +222,7 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="assets/icon.png" alt="">Detritus</a>
-  <nav aria-label="Site"><a href="#ai">Features</a><a href="#tools">Tools</a><a href="#cli">Command line</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download</a></nav>
+  <nav aria-label="Site"><a href="#ai">Features</a><a href="#tools">Tools</a><a href="#cli">Command line</a><details class="lang" id="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>English</summary><ul><li><a href="/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="/zh-tw/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download</a></nav>
 </div></header>
 
 <section class="hero band" id="hero"><canvas class="bgc" id="heroBg" aria-hidden="true"></canvas><div class="wrap">
@@ -218,24 +244,24 @@ footer .give,.support a{color:var(--ink);font-weight:600}
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:0.10s" aria-hidden="true"><b></b><b></b><b></b></i>AI coding tools</div>
     <h2>AI tools leave leftovers too.</h2>
-    <p class="lede">Claude Code, Codex and Cursor's agent update often, and old versions can pile up. Detritus frees those, and the Claude and Codex apps' temporary files.</p>
+    <p class="lede">Claude Code, Codex, Cursor's agent and others update often, and old versions can pile up. Detritus frees those, and the Claude and Codex apps' temporary files.</p>
     <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>Never your chats, settings or sign-ins.</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>Keeps the version you use, and any still running.</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>Shows the project copies they make, so you can free up their build files too.</span></li></ul>
   </div>
   <div class="pic"><div class="ui" role="img" aria-label="Example of the AI coding tools page: 1.24 GB can go safely.">
     <div class="t"><span class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4c.9 4.700 2.300 6.100 7 7-4.700.9-6.100 2.300-7 7-.9-4.700-2.300-6.100-7-7 4.700-.9 6.100-2.300 7-7ZM18.500 2c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500ZM18.500 15c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500Z"/></svg></span>AI coding tools</div>
-    <div class="panel"><div class="big"><span><b>1.24 GB</b><span>can go safely</span></span><span class="btn">Free Up 1.24 GB</span></div><div class="r"><span>Older Claude Code versions</span><em>630 MB</em></div><div class="r"><span>Older Codex versions</span><em>480 MB</em></div><div class="r"><span>Codex temporary files</span><em>130 MB</em></div></div>
+    <div class="panel"><div class="big"><span><b>1.24 GB</b><span>can go safely</span></span><span class="btn">Free Up</span></div><div class="r"><span>Older Claude Code versions</span><em>630 MB</em></div><div class="r"><span>Older Codex versions</span><em>480 MB</em></div><div class="r"><span>Codex temporary files</span><em>130 MB</em></div></div>
   </div></div>
 </div></section>
 
 <section class="feat flip band" id="automatic"><div class="wrap">
   <div class="copy">
     <div class="kick"><i class="mark" style="--bar:22px;--d:0.45s" aria-hidden="true"><b></b><b></b><b></b></i>Free Up Automatically</div>
-    <h2>Set a limit. Forget about it.</h2>
-    <p class="lede">Turn on one switch and pick a size. Every hour, Detritus frees old build files and downloads to keep developer files under it, then tells you what it freed.</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i><span>Starts at today's size, so turning it on never deletes just to reach a number.</span></li><li><i class="mark" style="--bar:12px;--d:1.25s" aria-hidden="true"><b></b><b></b><b></b></i><span>Over your limit, it can also free build files of projects you're working on. Your tools make those again.</span></li><li><i class="mark" style="--bar:12px;--d:1.40s" aria-hidden="true"><b></b><b></b><b></b></i><span>Never takes your code, Docker, or anything an open app is using.</span></li></ul>
+    <h2>Turn it on. Forget about it.</h2>
+    <p class="lede">One switch, nothing to set. When your Mac fills up, Detritus deletes old build files and downloads until there's room again, then tells you what it freed.</p>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.80s" aria-hidden="true"><b></b><b></b><b></b></i><span>While there's enough free space, it deletes nothing.</span></li><li><i class="mark" style="--bar:12px;--d:1.25s" aria-hidden="true"><b></b><b></b><b></b></i><span>When old files aren't enough, it can also delete build files of projects you're working on. Your tools make those again.</span></li><li><i class="mark" style="--bar:12px;--d:1.40s" aria-hidden="true"><b></b><b></b><b></b></i><span>Never takes your code, Docker, or anything an open app is using.</span></li></ul>
   </div>
   <div>
-    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="assets/shots/light-auto.webp" width="1360" height="518" alt="Settings, Automatic: the Free Up Automatically switch and a slider to keep developer files under 130 GB."><img loading="lazy" decoding="async" class="dkimg" src="assets/shots/dark-auto.webp" width="1360" height="518" alt="Settings, Automatic, in dark mode."></div>
+    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="assets/shots/light-auto.webp" width="1360" height="438" alt="Settings, Automatic: the Free Up Automatically switch, with what it does in one sentence."><img loading="lazy" decoding="async" class="dkimg" src="assets/shots/dark-auto.webp" width="1360" height="438" alt="Settings, Automatic, in dark mode."></div>
   </div>
 </div></section>
 
@@ -247,7 +273,7 @@ footer .give,.support a{color:var(--ink);font-weight:600}
     <ul class="points"><li><i class="mark" style="--bar:12px;--d:1.70s" aria-hidden="true"><b></b><b></b><b></b></i><span>Never what an app is using right now.</span></li><li><i class="mark" style="--bar:12px;--d:2.15s" aria-hidden="true"><b></b><b></b><b></b></i><span>Keeps old downloads your Go, Rust and Flutter projects still use.</span></li><li><i class="mark" style="--bar:12px;--d:2.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>Right-click anything to Always Keep it.</span></li></ul>
   </div>
   <div class="pop">
-    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="assets/shots/light-confirm.webp" width="1040" height="1108" alt="The Free Up popup: 39 GB to delete, with a line for each of nine apps. Your code stays. Cancel or Delete."><img loading="lazy" decoding="async" class="dkimg" src="assets/shots/dark-confirm.webp" width="1040" height="1108" alt="The Free Up popup in dark mode."></div>
+    <div class="shot"><img loading="lazy" decoding="async" class="lt" src="assets/shots/light-confirm.webp" width="1040" height="1076" alt="The Free Up popup: 39 GB to delete, with a line for each of nine apps. Your code stays. Cancel or Delete."><img loading="lazy" decoding="async" class="dkimg" src="assets/shots/dark-confirm.webp" width="1040" height="1076" alt="The Free Up popup in dark mode."></div>
   </div>
 </div></section>
 
@@ -332,6 +358,24 @@ Delete? [y/N] <span class="p">y</span>
 <script>
 {
 const root=document.documentElement;
+// Everything this script says, in one place for the translations (translate.py).
+/* text */
+const T={
+  toolList:list=>`: ${list.join(', ')}.`,
+  toolCount:n=>`${n} tools and counting`,
+  copy:'Copy',copied:'Copied',copyByHand:'Select the command and copy it',
+  kinds:{bug:['Bug','What happened?'],idea:['Idea','What would you like Detritus to do?'],question:['Question','What would you like to know?']},
+  ask:"What's on your mind?",onlyThis:'Sends only what you write. No account, no address, nothing else.',
+  kept:'What you wrote is kept. Pick another kind and it comes with you.',
+  failed:"Couldn't send right now. Try again later.",tooMany:"Couldn't send: too many notes at once. Try again in a minute.",offline:"Couldn't send. Check your internet connection.",
+  tooLong:n=>n===1?'Too long by 1 character':`Too long by ${n} characters`,
+  next:'Next',send:'Send',sending:'Sending…',tryAgain:'Try Again',done:'Done'
+};
+/* /text */
+// The language choice closes like a menu: on a click elsewhere, or Esc.
+const lang=document.getElementById('lang');
+document.addEventListener('click',e=>{if(!lang.contains(e.target))lang.open=false});
+lang.addEventListener('keydown',e=>{if(e.key==='Escape'){lang.open=false;lang.querySelector('summary').focus()}});
 const mq=matchMedia('(prefers-color-scheme: dark)');
 const sync=()=>{const t=root.dataset.theme;root.classList.toggle('dk',root.classList.contains('night')||t==='dark'||(t!=='light'&&mq.matches))};
 sync();mq.addEventListener('change',sync);
@@ -340,9 +384,9 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Supported tools: five slots; one at a time crumbles into pixels and the next tool forms in its place
 // tool names only, all alike: most owners don't allow their logos on another product's site
-const tools=[["Xcode"],["Claude Code"],["Docker"],["Node.js"],["Android Studio"],["Flutter"],["Gradle"],["Swift"],["npm"],["Python"],["Rust"],["Go"],["Homebrew"],["CocoaPods"],["Yarn"],["pnpm"],["Bun"],["Expo"],["Ruby"],["Kubernetes"],["Terraform"],["Cypress"],["VS Code"],["JetBrains"],["Cursor"],["Maven"],["Windsurf"],["Playwright"],["Puppeteer"],["Codex"],["Claude"],["conda"],[".NET"],["Composer"],["SDKMAN"],["mise"],["asdf"],["Electron"],["Selenium"],["Kiro"],["Antigravity"],["VSCodium"],["Carthage"]];
-document.getElementById('toolList').textContent=': '+tools.map(t=>t[0]).join(', ')+'.';
-document.getElementById('toolCount').textContent=tools.length+' tools and counting';
+const tools=[["Xcode"],["Claude Code"],["Docker"],["Node.js"],["Android Studio"],["Flutter"],["Gradle"],["Swift"],["npm"],["Python"],["Rust"],["Go"],["Homebrew"],["CocoaPods"],["Yarn"],["pnpm"],["Bun"],["Expo"],["Ruby"],["Kubernetes"],["Terraform"],["Cypress"],["VS Code"],["JetBrains"],["Cursor"],["Maven"],["Windsurf"],["Playwright"],["Puppeteer"],["Codex"],["Claude"],["conda"],[".NET"],["Composer"],["SDKMAN"],["mise"],["asdf"],["Electron"],["Selenium"],["Kiro"],["Antigravity"],["VSCodium"],["Carthage"],["Zed"],["GitHub Copilot"],["Grok"],["React Native"]];
+document.getElementById('toolList').textContent=T.toolList(tools.map(t=>t[0]));
+document.getElementById('toolCount').textContent=T.toolCount(tools.length);
 const shown=tools;
 const logo=t=>`<span class="logo">${t[0]}</span>`;
 const slots=document.getElementById('slots');
@@ -394,17 +438,15 @@ if(still)heroBg(4);else requestAnimationFrame(frame);
 const copyBtn=document.getElementById('copyBrew'),copyIcon=copyBtn.innerHTML;
 const checkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 copyBtn.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(document.getElementById('brew').textContent);copyBtn.innerHTML=checkIcon;copyBtn.setAttribute('aria-label','Copied')}catch(_){copyBtn.title='Select the command and copy it'}
-  setTimeout(()=>{copyBtn.innerHTML=copyIcon;copyBtn.setAttribute('aria-label','Copy')},1600)});
+  try{await navigator.clipboard.writeText(document.getElementById('brew').textContent);copyBtn.innerHTML=checkIcon;copyBtn.setAttribute('aria-label',T.copied)}catch(_){copyBtn.title=T.copyByHand}
+  setTimeout(()=>{copyBtn.innerHTML=copyIcon;copyBtn.setAttribute('aria-label',T.copy)},1600)});
 
 // Send feedback (#103): the app's popup on the site. Pick a kind, write, send; ‹ Back keeps the text.
 // Sends only the kind and the text to feedback.detritusapp.com, which posts it to a private channel.
 // Cloudflare's spam check (Turnstile) loads only once the popup opens and shows itself only when it isn't sure.
 const FEEDBACK='https://feedback.detritusapp.com/',SITE_KEY='0x4AAAAAAG4ofLcSFQUmEek1',MAX=4000;
-const KIND={bug:['Bug','What happened?'],idea:['Idea','What would you like Detritus to do?'],question:['Question','What would you like to know?']};
 const $=id=>document.getElementById(id);
 const dlg=$('feedback'),form=$('fbForm'),text=$('fbText'),line=$('fbLine'),go=$('fbGo'),cancel=$('fbCancel');
-const PRIVATE='Sends only what you write. No account, no address, nothing else.';
 let step='pick',sending=false,failure='',token='',widget=null,checkLoading=null;
 const kind=()=>form.elements.kind.value;
 function loadCheck(){
@@ -418,8 +460,8 @@ function startCheck(){
   loadCheck().then(()=>{
     if(widget!==null){turnstile.reset(widget);return}
     widget=turnstile.render('#fbCheck',{sitekey:SITE_KEY,appearance:'interaction-only',action:'feedback',
-      callback:t=>{token=t;draw()},'expired-callback':()=>{token='';draw()},'error-callback':()=>{token='';failure="Couldn't send right now. Try again later.";draw()}});
-  },()=>{failure="Couldn't send right now. Try again later.";draw()});
+      callback:t=>{token=t;draw()},'expired-callback':()=>{token='';draw()},'error-callback':()=>{token='';failure=T.failed;draw()}});
+  },()=>{failure=T.failed;draw()});
 }
 function draw(){
   $('fbPick').hidden=step!=='pick';$('fbWrite').hidden=step!=='write';$('fbSent').hidden=step!=='sent';
@@ -427,17 +469,17 @@ function draw(){
   cancel.hidden=step==='sent';cancel.disabled=sending;
   line.className='line';
   if(step==='pick'){
-    $('fbTitle').textContent="What's on your mind?";
-    line.textContent=text.value.trim()?'What you wrote is kept. Pick another kind and it comes with you.':PRIVATE;
-    go.textContent='Next';go.disabled=!k;
+    $('fbTitle').textContent=T.ask;
+    line.textContent=text.value.trim()?T.kept:T.onlyThis;
+    go.textContent=T.next;go.disabled=!k;
   }else if(step==='write'){
-    $('fbKind').textContent=KIND[k][0];$('fbAsk').textContent=KIND[k][1];
+    $('fbKind').textContent=T.kinds[k][0];$('fbAsk').textContent=T.kinds[k][1];
     if(failure){line.className='line warn';line.textContent=failure}
-    else if(over>0){line.className='line warn';line.textContent=over===1?'Too long by 1 character':`Too long by ${over} characters`}
-    else line.textContent=PRIVATE;
-    go.textContent=sending?'Sending…':failure?'Try Again':'Send';
+    else if(over>0){line.className='line warn';line.textContent=T.tooLong(over)}
+    else line.textContent=T.onlyThis;
+    go.textContent=sending?T.sending:failure?T.tryAgain:T.send;
     go.disabled=sending||n===0||over>0||(!token&&!failure);
-  }else{line.textContent='';go.textContent='Done';go.disabled=false}
+  }else{line.textContent='';go.textContent=T.done;go.disabled=false}
 }
 function openFeedback(e){
   if(e)e.preventDefault();
@@ -460,8 +502,8 @@ form.addEventListener('submit',async e=>{
   try{
     const r=await fetch(FEEDBACK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:kind(),text:text.value.trim(),turnstile:token})});
     if(r.ok){step='sent';text.value=''}
-    else failure=r.status===429?"Couldn't send: too many notes at once. Try again in a minute.":"Couldn't send right now. Try again later.";
-  }catch(_){failure="Couldn't send. Check your internet connection."}
+    else failure=r.status===429?T.tooMany:T.failed;
+  }catch(_){failure=T.offline}
   sending=false;token='';
   if(step==='write')startCheck(); // a check passes once: a new one for Try Again
   draw();
