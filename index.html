@@ -177,16 +177,17 @@ footer .give,.support a{color:var(--ink);font-weight:600}
 .ui .tile{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:light-dark(#E0DCD4,#262A40);flex:none}
 .ui .tile svg{width:16px;height:16px}
 .ui .panel{background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));border-radius:16px;padding:18px 20px 8px}
-.ui .big{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px}
+.ui .big{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px}
 .ui .big b{font:600 34px/1.05 ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .ui .big b+span{color:var(--soft);font-size:16px;font-weight:500;margin-left:6px;white-space:nowrap}
-.ui .btn{background:var(--accent);color:var(--onAccent);font-weight:600;border-radius:999px;padding:10px 18px;white-space:nowrap;font-size:14px}
+.ui .btn{flex:none;background:var(--accent);color:var(--onAccent);font-weight:600;border-radius:999px;padding:10px 18px;white-space:nowrap;font-size:14px}
 .ui .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
 .ui .r>span:first-of-type{flex:1}.ui .r small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
 .ui .r em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ui .r.in{padding-left:32px}.ui .r svg{width:20px;height:20px;flex:none}
-.stack .b{z-index:2}.ui.list{padding-block:16px}.ui.list .r:first-child{border-top:0}
-@media(max-width:480px){.ui .big{flex-wrap:wrap}}
+.stack .b{z-index:2;min-width:min(300px,80%)}
+@media(min-width:901px) and (max-width:1100px){.stack .b{position:relative;right:auto;bottom:auto;width:80%;margin:-40px 0 0 auto}}
+.ui.list{padding-block:16px}.ui.list .r:first-child{border-top:0}
 .promise.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.promise.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.promise.four{grid-template-columns:minmax(0,1fr)}}
@@ -218,7 +219,7 @@ footer .give,.support a{color:var(--ink);font-weight:600}
     <div class="kick"><i class="mark" style="--bar:22px;--d:0.10s" aria-hidden="true"><b></b><b></b><b></b></i>AI coding tools</div>
     <h2>AI tools leave leftovers too.</h2>
     <p class="lede">Claude Code, Codex and Cursor's agent update often, and old versions can pile up. Detritus frees those, and the Claude and Codex apps' temporary files.</p>
-    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>Never your chats, settings or sign-ins.</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>Keeps the version you use, and any still running.</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>Shows the project copies they make, so you can clear those out too.</span></li></ul>
+    <ul class="points"><li><i class="mark" style="--bar:12px;--d:0.60s" aria-hidden="true"><b></b><b></b><b></b></i><span>Never your chats, settings or sign-ins.</span></li><li><i class="mark" style="--bar:12px;--d:1.05s" aria-hidden="true"><b></b><b></b><b></b></i><span>Keeps the version you use, and any still running.</span></li><li><i class="mark" style="--bar:12px;--d:1.50s" aria-hidden="true"><b></b><b></b><b></b></i><span>Shows the project copies they make, so you can free up their build files too.</span></li></ul>
   </div>
   <div class="pic"><div class="ui" role="img" aria-label="Example of the AI coding tools page: 1.24 GB can go safely.">
     <div class="t"><span class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4c.9 4.700 2.300 6.100 7 7-4.700.9-6.100 2.300-7 7-.9-4.700-2.300-6.100-7-7 4.700-.9 6.100-2.300 7-7ZM18.500 2c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500ZM18.500 15c.4 2.300 1.200 3.100 3.500 3.500-2.300.4-3.100 1.200-3.500 3.500-.4-2.300-1.200-3.100-3.500-3.500 2.300-.4 3.100-1.200 3.500-3.500Z"/></svg></span>AI coding tools</div>
