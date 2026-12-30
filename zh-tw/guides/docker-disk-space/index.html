@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docker 佔用太多空間？prune 指令到底刪了什麼</title>
+<title>Docker 佔用太多空間？先搞懂 prune 刪了什麼</title>
 <meta name="description" content="docker system prune 會刪掉什麼、留下什麼？為什麼 volume 要特別小心？在 Mac 上清理 Docker，又不會誤刪資料庫的方法。">
 <link rel="canonical" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/">
 <link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/docker-disk-space/">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/docker-disk-space/">
 <link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/docker-disk-space/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Docker 佔用太多空間？prune 指令到底刪了什麼">
+<meta property="og:title" content="Docker 佔用太多空間？先搞懂 prune 刪了什麼">
 <meta property="og:description" content="docker system prune 會刪掉什麼、留下什麼？為什麼 volume 要特別小心？在 Mac 上清理 Docker，又不會誤刪資料庫的方法。">
 <meta property="og:image" content="https://detritusapp.com/assets/og.png">
 <meta property="og:url" content="https://detritusapp.com/zh-tw/guides/docker-disk-space/">
@@ -23,7 +23,7 @@
 <header class="top"><div><a class="brand" href="/zh-tw/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></div></header>
 
 <main><article>
-<h1>Docker 佔用太多空間？prune 到底刪了什麼</h1>
+<h1>Docker 佔用太多空間？先搞懂 prune 刪了什麼</h1>
 <p class="lede">舊的 image、停掉的 container 和 build cache，Docker 都會一直留著，直到你叫它清。清理指令大多很安全，唯一要小心的是 volume 裡的資料。</p>
 <div class="short"><b>先講結論</b><ul>
 <li>先從 <code>docker builder prune</code> 開始最安全，它只刪 build cache</li>
