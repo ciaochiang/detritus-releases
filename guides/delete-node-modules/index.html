@@ -45,10 +45,10 @@
 <p>Also keep it if you changed a file inside <code>node_modules</code> by hand, or if the project uses private packages you can't download any more.</p>
 
 <h2>Delete one</h2>
-<p>Stop the project first if it's running. Then, with your project's name in place of <code>old-project</code>:</p>
+<p>Stop the project first if it's running. Then, in your projects folder and with your project's name in place of <code>old-project</code>:</p>
 <div class="cmd"><pre><code>rm -rf old-project/node_modules</code></pre></div>
 <p>This doesn't go to the Trash, so read the line once more before you press Return. Keep quotes around a name with spaces: <code>rm -rf "my old project/node_modules"</code></p>
-<p>To go through many of them, <a href="https://github.com/voidcosmos/npkill">npkill</a> shows a list in Terminal where you pick with the arrow keys and delete with Space:</p>
+<p>To go through many of them, <a href="https://github.com/voidcosmos/npkill">npkill</a> shows a list in Terminal. Pick with the arrow keys; Space deletes right away, so check for a lockfile first. Run it in your projects folder too:</p>
 <div class="cmd"><pre><code>npx npkill</code></pre></div>
 
 <h2>Get it back</h2>
