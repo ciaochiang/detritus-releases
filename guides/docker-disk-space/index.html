@@ -20,7 +20,7 @@
 
 <main><article>
 <h1>Docker takes too much space. What does prune really delete?</h1>
-<p class="lede">Docker keeps old images, stopped containers and build files until you tell it not to. Its cleanup commands are safe once you know the one thing they can cost you: data in volumes.</p>
+<p class="lede">Docker keeps old images, stopped containers and build files until you tell it not to. Its cleanup commands are mostly safe. What you can lose is data saved in volumes and in stopped containers.</p>
 <div class="short"><b>The short answer</b><ul>
 <li><code>docker builder prune</code> is the safest start. It only deletes build files.</li>
 <li><code>docker system prune</code> also deletes every stopped container, with any files saved inside.</li>
@@ -42,7 +42,7 @@
 <tr><th scope="row"><code>docker system prune -a --volumes</code></th><td data-label="Deletes">The same, and volumes without a name that no container uses</td><td data-label="Keeps">Volumes with a name</td></tr>
 <tr><th scope="row"><code>docker volume prune -a</code></th><td data-label="Deletes">Every volume no container uses, <strong>also ones with a name</strong></td><td data-label="Keeps">Volumes a container uses</td></tr>
 </tbody></table></div>
-<p>Each one says what it's about to delete and asks first.</p>
+<p>Each one says what kinds of things it deletes and asks first. It doesn't list them one by one, so look before you agree. A volume without a name can hold a database too.</p>
 
 <h2>A safe order</h2>
 <p>Start with build files. Docker makes them again, so only your next build is slower:</p>
@@ -56,7 +56,7 @@
 <h2>Why volumes are different</h2>
 <p>A container is meant to be thrown away. A volume is where it keeps what should last: a Postgres or MySQL database, uploaded files. Images can be downloaded again. What's in a volume usually can't.</p>
 <p>There's a trap when you run two commands in a row. <code>docker system prune</code> deletes stopped containers, so the volumes they used now belong to nothing. <code>docker volume prune -a</code> then deletes those volumes, with your database.</p>
-<p>In Docker versions before 23, <code>docker volume prune</code> took volumes with a name <a href="https://docs.docker.com/engine/release-notes/23.0/">even without <code>-a</code></a>. To be safe, list them and delete only the ones you know, by name:</p>
+<p>Before Docker 23, <code>docker volume prune</code> and <code>docker system prune --volumes</code> <a href="https://docs.docker.com/engine/release-notes/23.0/">took volumes with a name too</a>. To be safe, list them and delete only the ones you're sure you no longer need, by name:</p>
 <div class="cmd"><pre><code>docker volume ls</code></pre></div>
 <p><code>docker volume rm</code> followed by a name deletes that one.</p>
 
