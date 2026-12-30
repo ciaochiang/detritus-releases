@@ -67,6 +67,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .top nav a:hover{color:var(--ink)}
 .top nav .get{background:var(--accent);color:var(--onAccent);font-weight:600;padding:9px 16px}
 @media(max-width:640px){.top nav>a:not(.get){display:none}}
+/* the Japanese Download is long: on a phone the language menu is only its globe, so the bar stays one line */
+@media(max-width:480px){:lang(ja) .lang summary{font-size:0;padding:12px}:lang(ja) .top nav{flex-wrap:nowrap}}
+@media(max-width:374px){.lang summary{font-size:0;padding:10px 6px}.top nav{flex-wrap:nowrap}.top .wrap{gap:8px}.top nav .get{white-space:nowrap;padding:9px 12px;font-size:14px}}
 
 /* language choice */
 .lang{position:relative}
@@ -168,6 +171,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 footer{padding:28px max(5vw,16px);color:var(--faint);font-size:14px;border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--soft)}
+footer .guides{justify-content:flex-start;gap:6px 20px;margin-bottom:16px}
 footer .give,.support a{color:var(--ink);font-weight:600}
 .support{color:var(--soft);font-size:15px;margin:22px 0 0}
 .support a{text-underline-offset:3px}
@@ -339,7 +343,8 @@ Delete? [y/N] <span class="p">y</span>
   <p class="support">Detritusは無料です。気に入ったら、<a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">開発を応援</a>していただけるとうれしいです。</p>
 </div></section>
 
-<footer><div class="wrap"><span>Macで開発する人のためのアプリです。記載のツール名は各社の商標です。サイトのアクセス数とアプリのアップデート確認回数は、Cookieを使わず匿名で集計しています。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">Detritusを応援</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">フィードバックを送る</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">すべてのバージョン</a></span></div></footer>
+<footer><nav class="wrap guides" aria-label="ガイド"><span>ガイド（英語）：</span><a href="/guides/xcode-disk-space/">Xcodeの容量が大きいときは</a><a href="/guides/mac-system-data/">Macの「システムデータ」が大きい理由</a><a href="/guides/delete-node-modules/">古いnode_modulesを削除する</a><a href="/guides/docker-disk-space/">Dockerの容量が大きいときは</a></nav>
+<div class="wrap"><span>Macで開発する人のためのアプリです。記載のツール名は各社の商標です。サイトのアクセス数とアプリのアップデート確認回数は、Cookieを使わず匿名で集計しています。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">Detritusを応援</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">フィードバックを送る</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">すべてのバージョン</a></span></div></footer>
 
 <dialog class="fb" id="feedback" aria-labelledby="fbTitle"><form id="fbForm" novalidate>
   <div id="fbPick">

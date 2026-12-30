@@ -119,6 +119,12 @@
   "Cancel": "キャンセル",
   "Next": "次へ",
   "The Free Up popup: 39 GB to delete, with a line for each app. Your code stays. Cancel or Delete.": "削除前の確認画面。「39 GBを削除しますか？」と表示され、アプリごとの内訳が並んでいます。「自分のコードはそのまま残ります。」という一文もあります。「キャンセル」か「削除」を選べます。",
-  "Example of Home: Claude Code 630 MB and Codex 610 MB, each with a line as long as its size.": "ホーム画面の例。Claude Codeは630 MB、Codexは610 MBで、サイズに応じた長さの線が表示されています。"
+  "Example of Home: Claude Code 630 MB and Codex 610 MB, each with a line as long as its size.": "ホーム画面の例。Claude Codeは630 MB、Codexは610 MBで、サイズに応じた長さの線が表示されています。",
+  "Guides": "ガイド",
+  "Guides:": "ガイド（英語）：",
+  "Xcode takes too much space": "Xcodeの容量が大きいときは",
+  "System Data is huge on a developer's Mac": "Macの「システムデータ」が大きい理由",
+  "Delete old node_modules folders": "古いnode_modulesを削除する",
+  "Docker takes too much space": "Dockerの容量が大きいときは"
  }
 }

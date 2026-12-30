@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Data is huge on your Mac? Check your developer tools</title>
+<meta name="description" content="Xcode, Docker, Android Studio and package managers can hide many gigabytes in System Data. How to see which one it is, and what's safe to delete.">
+<link rel="canonical" href="https://detritusapp.com/guides/mac-system-data/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="System Data is huge on your Mac? Check your developer tools">
+<meta property="og:description" content="Xcode, Docker, Android Studio and package managers can hide many gigabytes in System Data. How to see which one it is, and what's safe to delete.">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/guides/mac-system-data/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download</a></div></header>
+
+<main><article>
+<h1>System Data is huge on your Mac? Look at your developer tools.</h1>
+<p class="lede">If you build apps or websites, a big part of System Data is often files your tools made or downloaded. macOS doesn't say which. You can find out in a few minutes.</p>
+<div class="short"><b>The short answer</b><ul>
+<li>System Data is what's left over once macOS has counted everything it can name.</li>
+<li>Developer tools keep a lot in hidden folders, so much of it can end up there.</li>
+<li>Measure those folders, then clean up each tool in its own way. Don't delete whole folders from Library.</li></ul></div>
+
+<h2>What System Data is</h2>
+<p>System Settings → General → Storage sorts your files into groups such as Applications, Documents and Photos. <a href="https://support.apple.com/guide/mac-help/syspf5a64aa6/mac">Apple says</a> System Data holds the files that don't fall into any of them: logs, caches, temporary files and the like. You can't open it to see what's inside.</p>
+<p>If you have Xcode, Storage may also show a Developer group. That's only for Apple's own tools. Docker, Android Studio, npm and the rest aren't in it.</p>
+
+<h2>See which tool it is</h2>
+<p>Open Terminal and paste this. It only measures, and shows the 20 biggest folders in your Library and among your hidden folders, largest first. It can take a few minutes.</p>
+<div class="cmd"><pre><code>du -sh ~/Library/* ~/.[^.]* 2&gt;/dev/null | sort -hr | head -20</code></pre></div>
+<p>macOS may ask whether Terminal can look into some folders. You can say no: those are left out, so the sizes can be a little low.</p>
+<p><code>Library/Developer</code>, <code>Library/Containers</code> or <code>Library/Caches</code> near the top? This is what's usually behind it:</p>
+<div class="table" role="region" aria-label="Where developer tools keep files" tabindex="0"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Where</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">Xcode</th><td data-label="Where"><code>~/Library/Developer</code></td><td data-label="What it is">Build files, Simulators, files for phones. <a href="/guides/xcode-disk-space/">What can go</a></td></tr>
+<tr><th scope="row">Docker</th><td data-label="Where"><code>~/Library/Containers/com.docker.docker</code></td><td data-label="What it is">One big file with every image, container and volume. <a href="/guides/docker-disk-space/">How to shrink it</a></td></tr>
+<tr><th scope="row">Android Studio</th><td data-label="Where"><code>~/Library/Android/sdk</code><br><code>~/.android/avd</code></td><td data-label="What it is">Android versions, and your emulators with their data</td></tr>
+<tr><th scope="row">Gradle</th><td data-label="Where"><code>~/.gradle</code></td><td data-label="What it is">Downloaded libraries and build files for Android and Java projects</td></tr>
+<tr><th scope="row">npm, Yarn, pnpm</th><td data-label="Where"><code>~/.npm</code><br><code>~/Library/Caches/Yarn</code><br><code>~/Library/pnpm</code></td><td data-label="What it is">Downloaded packages. They come on top of the <a href="/guides/delete-node-modules/">node_modules in each project</a>.</td></tr>
+<tr><th scope="row">Homebrew, Go, pip</th><td data-label="Where"><code>~/Library/Caches</code></td><td data-label="What it is">Downloads and build files</td></tr>
+<tr><th scope="row">Rust</th><td data-label="Where"><code>~/.cargo</code><br><code>~/.rustup</code></td><td data-label="What it is">Downloaded packages, and the Rust versions you installed</td></tr>
+</tbody></table></div>
+
+<h2>Clean up each tool in its own way</h2>
+<p>These use the tools' own commands, so they know what's safe to remove:</p>
+<h3>Homebrew</h3>
+<p>Shows what it would delete, without deleting anything:</p>
+<div class="cmd"><pre><code>brew cleanup --dry-run</code></pre></div>
+<p>Run <code>brew cleanup</code> to do it.</p>
+<h3>npm</h3>
+<p>Deletes every package npm saved. Your projects keep working, and npm downloads what it needs the next time you install.</p>
+<div class="cmd"><pre><code>npm cache clean --force</code></pre></div>
+<h3>Go</h3>
+<p>Deletes Go's build files. The next build takes longer.</p>
+<div class="cmd"><pre><code>go clean -cache</code></pre></div>
+<h3>Android Studio</h3>
+<p>Remove Android versions you don't build for in Settings → Languages &amp; Frameworks → Android SDK, and emulators in Device Manager.</p>
+
+<h2>If it isn't your tools</h2>
+<p>Time Machine keeps snapshots of your disk for about a day, also of files you've just deleted. So space can come back later than you expect. This lists them:</p>
+<div class="cmd"><pre><code>tmutil listlocalsnapshots /</code></pre></div>
+<p><a href="https://support.apple.com/102154">macOS deletes them by itself</a> as they get older or when it needs the space, so there's nothing to do.</p>
+
+<h2>Leave these alone</h2>
+<ul><li><strong>Whole folders in Library,</strong> such as <code>Application Support</code> or <code>Containers</code>. They hold your apps' data and settings, not only leftovers.</li>
+<li><strong>Hidden folders like <code>~/.ssh</code>, <code>~/.gnupg</code> and <code>~/.aws</code>.</strong> They hold your keys and sign-ins.</li>
+<li><strong><code>Docker.raw</code>.</strong> Deleting it deletes your databases in Docker too.</li></ul>
+
+<section class="app">
+<h2>Or let Detritus look for you</h2>
+<p>Detritus is a free Mac app that knows where these tools and dozens of others keep their files. It shows how much can go safely from each one, asks once, and deletes only what your tools make or download again.</p>
+<p>It cleans up after developer tools only. If something else fills System Data, Detritus won't find it.</p>
+<picture><source srcset="/assets/shots/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/light-home.webp" width="2240" height="1800" alt="Detritus on Home: how much can go safely, with a line for each app."></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download for Mac</a>
+<p class="fine">Free · macOS 15+ · Apple silicon and Intel · <a href="/">See what it does</a></p>
+</section>
+
+<h2>More guides</h2>
+<ul class="more">
+<li><a href="/guides/xcode-disk-space/">Xcode takes too much space</a></li>
+<li><a href="/guides/delete-node-modules/">Delete old node_modules folders</a></li>
+<li><a href="/guides/docker-disk-space/">Docker takes too much space</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>Tool names are trademarks of their owners. Visits to this site are counted anonymously, without cookies.</span><a href="/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

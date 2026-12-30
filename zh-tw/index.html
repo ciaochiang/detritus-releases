@@ -67,6 +67,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .top nav a:hover{color:var(--ink)}
 .top nav .get{background:var(--accent);color:var(--onAccent);font-weight:600;padding:9px 16px}
 @media(max-width:640px){.top nav>a:not(.get){display:none}}
+/* the Japanese Download is long: on a phone the language menu is only its globe, so the bar stays one line */
+@media(max-width:480px){:lang(ja) .lang summary{font-size:0;padding:12px}:lang(ja) .top nav{flex-wrap:nowrap}}
+@media(max-width:374px){.lang summary{font-size:0;padding:10px 6px}.top nav{flex-wrap:nowrap}.top .wrap{gap:8px}.top nav .get{white-space:nowrap;padding:9px 12px;font-size:14px}}
 
 /* language choice */
 .lang{position:relative}
@@ -168,6 +171,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 footer{padding:28px max(5vw,16px);color:var(--faint);font-size:14px;border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--soft)}
+footer .guides{justify-content:flex-start;gap:6px 20px;margin-bottom:16px}
 footer .give,.support a{color:var(--ink);font-weight:600}
 .support{color:var(--soft);font-size:15px;margin:22px 0 0}
 .support a{text-underline-offset:3px}
@@ -339,7 +343,8 @@ Delete? [y/N] <span class="p">y</span>
   <p class="support">Detritus 免費使用。覺得好用的話，歡迎<a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助支持</a>。</p>
 </div></section>
 
-<footer><div class="wrap"><span>專為 Mac 開發者設計。各工具名稱為其所屬公司的商標。本站瀏覽次數與 App 檢查更新次數僅以匿名方式統計，不使用 cookie。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助 Detritus</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">傳送意見回饋</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">所有版本</a></span></div></footer>
+<footer><nav class="wrap guides" aria-label="教學"><span>教學（英文）：</span><a href="/guides/xcode-disk-space/">Xcode 太佔空間怎麼辦</a><a href="/guides/mac-system-data/">Mac 的「系統資料」為什麼這麼大</a><a href="/guides/delete-node-modules/">刪除舊的 node_modules</a><a href="/guides/docker-disk-space/">Docker 太佔空間怎麼辦</a></nav>
+<div class="wrap"><span>專為 Mac 開發者設計。各工具名稱為其所屬公司的商標。本站瀏覽次數與 App 檢查更新次數僅以匿名方式統計，不使用 cookie。</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">贊助 Detritus</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">傳送意見回饋</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">所有版本</a></span></div></footer>
 
 <dialog class="fb" id="feedback" aria-labelledby="fbTitle"><form id="fbForm" novalidate>
   <div id="fbPick">

@@ -21,4 +21,16 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/"/>
   </url>
+  <url>
+    <loc>https://detritusapp.com/guides/delete-node-modules/</loc>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/guides/docker-disk-space/</loc>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/guides/mac-system-data/</loc>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/guides/xcode-disk-space/</loc>
+  </url>
 </urlset>
