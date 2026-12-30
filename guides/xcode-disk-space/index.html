@@ -41,7 +41,7 @@
 <p>The iOS versions that Simulators run on aren't in this list. They're outside your home folder, and often several gigabytes each.</p>
 
 <h2>Delete Xcode's build files</h2>
-<ol><li>Quit Xcode.</li><li>In Finder, choose Go → Go to Folder… and paste <code>~/Library/Developer/Xcode/DerivedData</code></li><li>Move the folders of projects you're done with to the Trash, or all of them. Then empty the Trash: the space only comes back after that.</li></ol>
+<ol><li>Quit Xcode.</li><li>In Finder, choose Go → Go to Folder… and paste <code>~/Library/Developer/Xcode/DerivedData</code></li><li>In there, move the folders of projects you're done with to the Trash, or all of them. Then empty the Trash: the space only comes back after that.</li></ol>
 <p>Your code isn't in there. The next build of each project takes longer, because Xcode starts from scratch and may download its Swift packages again.</p>
 <p>If you moved DerivedData, Xcode → Settings → Locations shows where it is.</p>
 
@@ -54,6 +54,7 @@
 
 <h2>Delete old iOS versions</h2>
 <p>Choose Xcode → Settings → Components. Under Other Installed Platforms, click the information button next to a version you don't test on, then Delete. Simulators on that version stop working until you download it again.</p>
+<p>If you plan to download it again, don't run <code>xcrun simctl delete unavailable</code> in between. That would delete those Simulators, with their data.</p>
 <p>From Terminal, this lists the versions, their sizes and their identifiers:</p>
 <div class="cmd"><pre><code>xcrun simctl runtime list</code></pre></div>
 <p>Then <code>xcrun simctl runtime delete</code> followed by an identifier deletes that one. Add <code>--dry-run</code> at the end to see what it would delete first.</p>
@@ -66,7 +67,7 @@
 <section class="app">
 <h2>Or let Detritus do it</h2>
 <p>Detritus is a free Mac app that does this sorting for you. Free Up takes Xcode's build files when the project is gone or they haven't been used in 30 days, Simulators that can't start any more, and old files for connected phones. It skips what Xcode is using right now.</p>
-<p>Old iOS versions, your own Simulators and your archives are never taken that way. They're on Xcode's page, for you to pick.</p>
+<p>Old iOS versions, Simulators that still work and your archives are never taken that way. They're on Xcode's page, for you to pick.</p>
 <picture><source srcset="/assets/shots/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/light-home.webp" width="2240" height="1800" alt="Detritus on Home: how much can go safely, with a line for each app."></picture>
 <a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download for Mac</a>
 <p class="fine">Free · macOS 15+ · Apple silicon and Intel · <a href="/">See what it does</a></p>
