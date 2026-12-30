@@ -24,7 +24,7 @@
 
 <main><article>
 <h1>Docker 佔用太多空間？先搞懂 prune 刪了什麼</h1>
-<p class="lede">舊的 image、停掉的 container 和 build cache，Docker 都會一直留著，直到你叫它清。清理指令大多很安全，唯一要小心的是 volume 裡的資料。</p>
+<p class="lede">舊的 image、停掉的 container 和 build cache，Docker 都會一直留著，直到你叫它清。清理指令大多很安全，要小心的是存在 volume 和停掉的 container 裡的資料。</p>
 <div class="short"><b>先講結論</b><ul>
 <li>先從 <code>docker builder prune</code> 開始最安全，它只刪 build cache</li>
 <li><code>docker system prune</code> 還會刪掉所有停掉的 container，存在裡面的檔案也會不見</li>
@@ -46,7 +46,7 @@
 <tr><th scope="row"><code>docker system prune -a --volumes</code></th><td data-label="會刪除">以上全部，加上沒在用、沒有名稱的 volume</td><td data-label="會保留">有名稱的 volume</td></tr>
 <tr><th scope="row"><code>docker volume prune -a</code></th><td data-label="會刪除">所有沒在用的 volume，<strong>有名稱的也會刪</strong></td><td data-label="會保留">container 還在用的 volume</td></tr>
 </tbody></table></div>
-<p>每個指令執行前都會說明要刪什麼，並請你確認。</p>
+<p>每個指令執行前都會說明要刪哪幾類東西，並請你確認，但不會逐項列出來，所以要自己先看過。沒有名稱的 volume 裡也可能有資料庫。</p>
 
 <h2>建議的清理順序</h2>
 <p>先清 build cache。Docker 會重新產生，只是下次 build 會慢一點：</p>
@@ -60,7 +60,7 @@
 <h2>為什麼 volume 要特別小心</h2>
 <p>container 本來就是用完可以丟的，要長期保存的資料會放在 volume，例如 Postgres 或 MySQL 的資料庫、使用者上傳的檔案。image 可以重新下載，volume 裡的資料通常沒辦法。</p>
 <p>連續執行兩個指令時特別容易出事：<code>docker system prune</code> 先刪掉停掉的 container，它們用的 volume 就變成「沒在用」。這時再執行 <code>docker volume prune -a</code>，資料庫就跟著不見了。</p>
-<p>Docker 23 之前的版本，<code>docker volume prune</code> <a href="https://docs.docker.com/engine/release-notes/23.0/">不加 <code>-a</code></a> 也會刪掉有名稱的 volume。保險的做法是先列出來，只刪你認得的：</p>
+<p>Docker 23 之前的版本，<code>docker volume prune</code> 和 <code>docker system prune --volumes</code> <a href="https://docs.docker.com/engine/release-notes/23.0/">連有名稱的 volume 也會刪掉</a>。保險的做法是先列出來，只刪確定不要的：</p>
 <div class="cmd"><pre><code>docker volume ls</code></pre></div>
 <p>在 <code>docker volume rm</code> 後面加上名稱，就能刪除那一個。</p>
 

@@ -121,10 +121,10 @@
   "The Free Up popup: 39 GB to delete, with a line for each app. Your code stays. Cancel or Delete.": "清理前的確認視窗：要刪掉 39 GB，每個 App 各佔一行。你寫的程式碼都會留著。可以選「取消」或「刪除」。",
   "Example of Home: Claude Code 630 MB and Codex 610 MB, each with a line as long as its size.": "首頁範例：Claude Code 630 MB、Codex 610 MB，各有一條代表大小的線。",
   "Guides": "教學",
-  "Guides:": "教學（英文）：",
-  "Xcode takes too much space": "Xcode 太佔空間怎麼辦",
-  "System Data is huge on a developer's Mac": "Mac 的「系統資料」為什麼這麼大",
+  "Guides:": "教學：",
+  "Xcode takes too much space": "Xcode 佔用太多空間",
+  "System Data is huge on a developer's Mac": "Mac「系統資料」太大",
   "Delete old node_modules folders": "刪除舊的 node_modules",
-  "Docker takes too much space": "Docker 太佔空間怎麼辦"
+  "Docker takes too much space": "Docker 佔用太多空間"
  }
 }

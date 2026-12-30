@@ -45,7 +45,7 @@
 <p>Simulator 用的 iOS 不在這份清單裡。它們放在個人檔案夾以外的地方，一個版本常常就有好幾 GB。</p>
 
 <h2>清除 DerivedData</h2>
-<ol><li>先結束 Xcode。</li><li>在 Finder 選單列點「前往」→「前往檔案夾」，貼上 <code>~/Library/Developer/Xcode/DerivedData</code></li><li>把用不到的專案檔案夾丟到垃圾桶，要全部丟掉也可以。最後記得清空垃圾桶，空間才會真的多出來。</li></ol>
+<ol><li>先結束 Xcode。</li><li>在 Finder 選單列點「前往」→「前往檔案夾」，貼上 <code>~/Library/Developer/Xcode/DerivedData</code></li><li>裡面每個專案各有一個檔案夾，把用不到的丟到垃圾桶，要全部丟掉也可以。最後記得清空垃圾桶，空間才會真的多出來。</li></ol>
 <p>你寫的程式碼不在這裡面，不用擔心。只是下次 build 要從頭來，會比較久，Swift package 可能也要重新下載。</p>
 <p>如果你改過 DerivedData 的位置，可以到 Xcode → Settings → Locations 查看。</p>
 
@@ -58,6 +58,7 @@
 
 <h2>移除舊版 iOS</h2>
 <p>打開 Xcode → Settings → Components，在 Other Installed Platforms 找到不再測試的版本，點旁邊的資訊按鈕，再點 Delete。之後用那個版本的 Simulator 會打不開，要用的話重新下載就好。</p>
+<p>如果之後還打算下載回來，中間不要執行 <code>xcrun simctl delete unavailable</code>，不然那些 Simulator 和裡面的資料都會被刪掉。</p>
 <p>也可以用終端機列出所有版本、大小和識別碼：</p>
 <div class="cmd"><pre><code>xcrun simctl runtime list</code></pre></div>
 <p>要刪除其中一個，就在 <code>xcrun simctl runtime delete</code> 後面加上識別碼。最後再加上 <code>--dry-run</code>，可以先看看會刪掉什麼。</p>
@@ -70,7 +71,7 @@
 <section class="app">
 <h2>不想自己找？交給 Detritus</h2>
 <p>Detritus 是免費的 Mac App，會幫你分好哪些能清。按下「清理」，就會刪除專案已經不在或 30 天沒用到的 build files、打不開的 Simulator，還有以前接過的手機留下的舊檔案。Xcode 正在使用的檔案不會刪除。</p>
-<p>舊版 iOS、你自己的 Simulator 和 Archives 不會一起清掉。它們會列在 Xcode 頁面，由你自己選。</p>
+<p>舊版 iOS、還能用的 Simulator 和 Archives 不會一起清掉。它們會列在 Xcode 頁面，由你自己選。</p>
 <picture><source srcset="/assets/shots/zh-tw/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/zh-tw/light-home.webp" width="2240" height="1800" alt="Detritus 首頁：可以放心清掉多少空間，每個 App 各佔一行。"></picture>
 <a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">免費下載</a>
 <p class="fine">免費 · 需要 macOS 15 以上 · 支援 Apple 晶片與 Intel · <a href="/zh-tw/">看看 Detritus 能做什麼</a></p>

@@ -23,14 +23,86 @@
   </url>
   <url>
     <loc>https://detritusapp.com/guides/delete-node-modules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/delete-node-modules/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/zh-tw/guides/delete-node-modules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/delete-node-modules/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/ja/guides/delete-node-modules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/delete-node-modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/delete-node-modules/"/>
   </url>
   <url>
     <loc>https://detritusapp.com/guides/docker-disk-space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/docker-disk-space/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/zh-tw/guides/docker-disk-space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/docker-disk-space/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/ja/guides/docker-disk-space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/docker-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/docker-disk-space/"/>
   </url>
   <url>
     <loc>https://detritusapp.com/guides/mac-system-data/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/mac-system-data/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/zh-tw/guides/mac-system-data/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/mac-system-data/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/ja/guides/mac-system-data/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/mac-system-data/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/mac-system-data/"/>
   </url>
   <url>
     <loc>https://detritusapp.com/guides/xcode-disk-space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/xcode-disk-space/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/zh-tw/guides/xcode-disk-space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/xcode-disk-space/"/>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/ja/guides/xcode-disk-space/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/xcode-disk-space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/xcode-disk-space/"/>
   </url>
 </urlset>

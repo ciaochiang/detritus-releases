@@ -45,10 +45,10 @@
 <p>另外，如果你直接改過 <code>node_modules</code> 裡的檔案，或專案用到現在已經抓不到的私有 package，也請留著。</p>
 
 <h2>刪除 node_modules</h2>
-<p>專案還在跑的話先停掉，再把 <code>old-project</code> 換成你的專案名稱：</p>
+<p>專案還在跑的話先停掉。一樣在放專案的檔案夾裡，把 <code>old-project</code> 換成你的專案名稱再執行：</p>
 <div class="cmd"><pre><code>rm -rf old-project/node_modules</code></pre></div>
 <p>這行會直接刪除，不會經過垃圾桶，按下 Return 前請再看一次。名稱裡有空格的話，要加上引號：<code>rm -rf "my old project/node_modules"</code></p>
-<p>要一次整理很多專案，可以用 <a href="https://github.com/voidcosmos/npkill">npkill</a>。它會在終端機列出清單，用方向鍵選、按空白鍵刪除：</p>
+<p>要一次整理很多專案，可以用 <a href="https://github.com/voidcosmos/npkill">npkill</a>。它會在終端機列出清單，用方向鍵選，按空白鍵就會立刻刪除，所以要先確認有 lockfile。一樣在放專案的檔案夾裡執行：</p>
 <div class="cmd"><pre><code>npx npkill</code></pre></div>
 
 <h2>要用時怎麼裝回來</h2>

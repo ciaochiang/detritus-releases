@@ -15,4 +15,7 @@ Downloads, the website and the update feed for Detritus, a Mac app that finds an
    everywhere, and only the interface is translated: names of what Detritus finds stay English.
 3. Run `python3 translate.py`. It says which texts have no translation, and stops there.
 
+The guides (`guides/`, `zh-tw/guides/`, `ja/guides/`) are written by hand, each language on its own. Change what a guide
+says in all three.
+
 Each language has its own pictures in `assets/shots/<folder>/`.

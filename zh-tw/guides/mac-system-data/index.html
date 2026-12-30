@@ -52,7 +52,7 @@
 </tbody></table></div>
 
 <h2>用工具自己的方式清</h2>
-<p>下面都是各工具內建的指令，它們知道自己哪些檔案可以刪。</p>
+<p>每個工具都有自己的清理方式，照著做就不會誤刪它需要的檔案。</p>
 <h3>Homebrew</h3>
 <p>先看看會刪掉什麼，這行不會真的刪除：</p>
 <div class="cmd"><pre><code>brew cleanup --dry-run</code></pre></div>
@@ -64,7 +64,7 @@
 <p>清除 Go 的 build files，下次 build 會比較久。</p>
 <div class="cmd"><pre><code>go clean -cache</code></pre></div>
 <h3>Android Studio</h3>
-<p>到 Settings → Languages &amp; Frameworks → Android SDK 移除用不到的 Android 版本，模擬器則在 Device Manager 刪除。</p>
+<p>到 Settings → Languages &amp; Frameworks → Android SDK 移除用不到的 Android 版本，模擬器則在 Device Manager 刪除，裡面的 App 和資料也會一起刪掉。</p>
 
 <h2>如果不是開發工具</h2>
 <p>「時光機」會保留大約一天的快照，剛刪掉的檔案也還在裡面，所以刪完檔案，空間不一定馬上變多。用這行可以列出快照：</p>
@@ -74,6 +74,7 @@
 <h2>這些不要動</h2>
 <ul><li><strong>「資源庫」裡的整個檔案夾，</strong>例如 <code>Application Support</code> 和 <code>Containers</code>。裡面有 App 的資料和設定，不是只有垃圾檔案。</li>
 <li><strong><code>~/.ssh</code>、<code>~/.gnupg</code>、<code>~/.aws</code> 這類隱藏檔案夾。</strong>裡面是你的金鑰和登入資訊。</li>
+<li><strong>整個 <code>~/.gradle</code> 或 <code>~/.cargo</code>。</strong>除了下載的檔案，裡面也可能有你的設定和登入資訊。</li>
 <li><strong><code>Docker.raw</code>。</strong>刪掉它，Docker 裡的資料庫也會一起不見。</li></ul>
 
 <section class="app">
