@@ -3,4 +3,16 @@
   <url>
     <loc>https://detritusapp.com/</loc>
   </url>
+  <url>
+    <loc>https://detritusapp.com/guides/xcode-disk-space/</loc>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/guides/mac-system-data/</loc>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/guides/delete-node-modules/</loc>
+  </url>
+  <url>
+    <loc>https://detritusapp.com/guides/docker-disk-space/</loc>
+  </url>
 </urlset>

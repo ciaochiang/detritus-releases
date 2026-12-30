@@ -140,6 +140,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 footer{padding:28px max(5vw,16px);color:var(--faint);font-size:14px;border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--soft)}
+footer .guides{justify-content:flex-start;gap:6px 20px;margin-bottom:16px}
 footer .give,.support a{color:var(--ink);font-weight:600}
 .support{color:var(--soft);font-size:15px;margin:22px 0 0}
 .support a{text-underline-offset:3px}
@@ -303,7 +304,8 @@ Delete? [y/N] <span class="p">y</span>
   <p class="support">Detritus is free. If it helped, you can <a href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">support it</a>.</p>
 </div></section>
 
-<footer><div class="wrap"><span>Made for developers on the Mac. Tool names are trademarks of their owners. Visits to this site and the app's update checks are counted anonymously, without cookies.</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">Support Detritus</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">Send feedback</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">All versions</a></span></div></footer>
+<footer><nav class="wrap guides" aria-label="Guides"><span>Guides:</span><a href="/guides/xcode-disk-space/">Xcode takes too much space</a><a href="/guides/mac-system-data/">System Data is huge on a developer's Mac</a><a href="/guides/delete-node-modules/">Delete old node_modules folders</a><a href="/guides/docker-disk-space/">Docker takes too much space</a></nav>
+<div class="wrap"><span>Made for developers on the Mac. Tool names are trademarks of their owners. Visits to this site and the app's update checks are counted anonymously, without cookies.</span><span><a class="give" href="https://ko-fi.com/ciaochiang" target="_blank" rel="noopener">Support Detritus</a> · <a id="feedbackLink" href="https://github.com/ciaochiang/detritus-releases/issues/new">Send feedback</a> · <a href="https://github.com/ciaochiang/detritus-releases/releases">All versions</a></span></div></footer>
 
 <dialog class="fb" id="feedback" aria-labelledby="fbTitle"><form id="fbForm" novalidate>
   <div id="fbPick">

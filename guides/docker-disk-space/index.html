@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker takes too much space on your Mac: what prune really deletes</title>
+<meta name="description" content="What docker system prune deletes and what it keeps, why volumes are different, and how to get the space back on your Mac without losing a database.">
+<link rel="canonical" href="https://detritusapp.com/guides/docker-disk-space/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Docker takes too much space on your Mac: what prune really deletes">
+<meta property="og:description" content="What docker system prune deletes and what it keeps, why volumes are different, and how to get the space back on your Mac without losing a database.">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/guides/docker-disk-space/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download</a></div></header>
+
+<main><article>
+<h1>Docker takes too much space. What does prune really delete?</h1>
+<p class="lede">Docker keeps old images, stopped containers and build files until you tell it not to. Its cleanup commands are safe once you know the one thing they can cost you: data in volumes.</p>
+<div class="short"><b>The short answer</b><ul>
+<li><code>docker builder prune</code> is the safest start. It only deletes build files.</li>
+<li><code>docker system prune</code> also deletes every stopped container, with any files saved inside.</li>
+<li>Volumes hold your databases. Don't delete them unless you know what's in each one.</li></ul></div>
+
+<h2>See what takes the space</h2>
+<p>With Docker running, paste this in Terminal:</p>
+<div class="cmd"><pre><code>docker system df</code></pre></div>
+<p>It shows images, containers, volumes and build files, and how much of each could go. Careful with the last column: for volumes, "reclaimable" only means that no container uses them right now. Your database can still be in one.</p>
+
+<h2>What each command deletes</h2>
+<div class="table" role="region" aria-label="What each Docker command deletes" tabindex="0"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">Deletes</th><th scope="col">Keeps</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>docker builder prune</code></th><td data-label="Deletes">Build files that no image uses</td><td data-label="Keeps">Images, containers, volumes</td></tr>
+<tr><th scope="row"><code>docker image prune</code></th><td data-label="Deletes">Images without a name, left behind by newer builds</td><td data-label="Keeps">Every image with a name</td></tr>
+<tr><th scope="row"><code>docker system prune</code></th><td data-label="Deletes">Both of the above, all stopped containers, and networks nothing uses</td><td data-label="Keeps">Images with a name, volumes</td></tr>
+<tr><th scope="row"><code>docker system prune -a</code></th><td data-label="Deletes">The same, and every image no container uses</td><td data-label="Keeps">Volumes</td></tr>
+<tr><th scope="row"><code>docker system prune -a --volumes</code></th><td data-label="Deletes">The same, and volumes without a name that no container uses</td><td data-label="Keeps">Volumes with a name</td></tr>
+<tr><th scope="row"><code>docker volume prune -a</code></th><td data-label="Deletes">Every volume no container uses, <strong>also ones with a name</strong></td><td data-label="Keeps">Volumes a container uses</td></tr>
+</tbody></table></div>
+<p>Each one says what it's about to delete and asks first.</p>
+
+<h2>A safe order</h2>
+<p>Start with build files. Docker makes them again, so only your next build is slower:</p>
+<div class="cmd"><pre><code>docker builder prune</code></pre></div>
+<p>Not enough? Look at your containers, also the stopped ones:</p>
+<div class="cmd"><pre><code>docker ps -a</code></pre></div>
+<p>If you don't need the stopped ones, or anything saved inside them, this deletes them, unused build files and nameless images:</p>
+<div class="cmd"><pre><code>docker system prune</code></pre></div>
+<p>Adding <code>-a</code> frees the most, because it also takes images you aren't using now. Most can be downloaded or built again. Check first for ones you can't get back, such as an image you built from files you no longer have.</p>
+
+<h2>Why volumes are different</h2>
+<p>A container is meant to be thrown away. A volume is where it keeps what should last: a Postgres or MySQL database, uploaded files. Images can be downloaded again. What's in a volume usually can't.</p>
+<p>There's a trap when you run two commands in a row. <code>docker system prune</code> deletes stopped containers, so the volumes they used now belong to nothing. <code>docker volume prune -a</code> then deletes those volumes, with your database.</p>
+<p>In Docker versions before 23, <code>docker volume prune</code> took volumes with a name <a href="https://docs.docker.com/engine/release-notes/23.0/">even without <code>-a</code></a>. To be safe, list them and delete only the ones you know, by name:</p>
+<div class="cmd"><pre><code>docker volume ls</code></pre></div>
+<p><code>docker volume rm</code> followed by a name deletes that one.</p>
+
+<h2>Why your Mac doesn't show the space right away</h2>
+<p>Docker Desktop keeps everything in one file, <code>Docker.raw</code>. Finder can show its largest possible size, which may be hundreds of gigabytes, rather than what it takes. This prints the real size:</p>
+<div class="cmd"><pre><code>du -h ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre></div>
+<p>After a prune the file shrinks by itself, which <a href="https://docs.docker.com/desktop/troubleshoot-and-support/faqs/macfaqs/">can take a few minutes</a>. Don't delete the file: every image, container and volume is in it. Making the disk smaller in Docker's settings deletes all of them too.</p>
+
+<section class="app">
+<h2>Or let Detritus do the safe part</h2>
+<p>Detritus is a free Mac app that cleans up after Docker and dozens of other tools. While Docker is running, Free Up takes build files unused for a week and images without a name, using Docker's own commands.</p>
+<p>Stopped containers and other unused images are listed for you to choose. Volumes are never offered.</p>
+<picture><source srcset="/assets/shots/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/light-home.webp" width="2240" height="1800" alt="Detritus on Home: how much can go safely, with a line for each app."></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">Download for Mac</a>
+<p class="fine">Free · macOS 15+ · Apple silicon and Intel · <a href="/">See what it does</a></p>
+</section>
+
+<h2>More guides</h2>
+<ul class="more">
+<li><a href="/guides/xcode-disk-space/">Xcode takes too much space</a></li>
+<li><a href="/guides/mac-system-data/">System Data is huge on a developer's Mac</a></li>
+<li><a href="/guides/delete-node-modules/">Delete old node_modules folders</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>Tool names are trademarks of their owners. Visits to this site are counted anonymously, without cookies.</span><a href="/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>
