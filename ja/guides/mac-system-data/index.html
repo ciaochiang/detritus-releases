@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macの「システムデータ」が大きすぎる原因と減らし方（開発者向け）</title>
+<meta name="description" content="Macの「システムデータ」が何十GB、何百GBにもなる原因は、XcodeやDocker、Android Studioなどの開発ツールかもしれません。調べ方と、安全な減らし方を紹介します。">
+<link rel="canonical" href="https://detritusapp.com/ja/guides/mac-system-data/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/mac-system-data/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/mac-system-data/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/mac-system-data/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/mac-system-data/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Macの「システムデータ」が大きすぎる原因と減らし方（開発者向け）">
+<meta property="og:description" content="Macの「システムデータ」が何十GB、何百GBにもなる原因は、XcodeやDocker、Android Studioなどの開発ツールかもしれません。調べ方と、安全な減らし方を紹介します。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/ja/guides/mac-system-data/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="コピー" data-copied="コピーしました" data-by-hand="コマンドを選択してコピーしてください">
+<header class="top"><div><a class="brand" href="/ja/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">ダウンロード</a></div></header>
+
+<main><article>
+<h1>Macの「システムデータ」が大きすぎる原因と減らし方（開発者向け）</h1>
+<p class="lede">アプリやWebの開発に使っているMacでは、「システムデータ」のかなりの部分を、開発ツールが作ったファイルやダウンロードしたファイルが占めていることがよくあります。macOSの設定画面では内訳を確認できませんが、数分あれば調べられます。</p>
+<div class="short"><b>要点</b><ul>
+<li>どのカテゴリにも当てはまらないファイルは、「システムデータ」にまとめられます</li>
+<li>開発ツールは隠しフォルダに多くのファイルを置くので、ここに含まれやすくなります</li>
+<li>どのツールかを調べてから、ツールごとの方法で減らしましょう。「ライブラリ」の中のフォルダを丸ごと消すのは避けてください</li></ul></div>
+
+<h2>「システムデータ」とは</h2>
+<p>「システム設定」→「一般」→「ストレージ」では、ファイルが「アプリケーション」「書類」「写真」などのカテゴリに分けて表示されます。<a href="https://support.apple.com/guide/mac-help/syspf5a64aa6/mac">Appleの説明（英語）</a>によると、どのカテゴリにも当てはまらないログ、キャッシュ、一時ファイルなどが「システムデータ」です。中身を開いて確認することはできません。</p>
+<p>Xcodeを使っていると、「デベロッパ」というカテゴリが表示されることもあります。ただし、対象はApple製のツールだけで、Docker、Android Studio、npmなどは含まれません。</p>
+
+<h2>どのツールが原因か調べる</h2>
+<p>ターミナルを開いて、次のコマンドを貼り付けます。「ライブラリ」の中と隠しフォルダから、大きい順に20個を表示します。サイズを調べるだけで、何も削除しません。数分かかることがあります。</p>
+<div class="cmd"><pre><code>du -sh ~/Library/* ~/.[^.]* 2&gt;/dev/null | sort -hr | head -20</code></pre></div>
+<p>フォルダへのアクセス許可を求めるダイアログが表示されることがあります。許可しなくても問題ありませんが、そのフォルダの分だけ、表示されるサイズが小さくなります。</p>
+<p><code>Library/Developer</code>、<code>Library/Containers</code>、<code>Library/Caches</code>が上位にあれば、たいてい次のツールが原因です。</p>
+<div class="table" role="region" aria-label="開発ツールがファイルを置く場所" tabindex="0"><table>
+<thead><tr><th scope="col">ツール</th><th scope="col">場所</th><th scope="col">中身</th></tr></thead>
+<tbody>
+<tr><th scope="row">Xcode</th><td data-label="場所"><code>~/Library/Developer</code></td><td data-label="中身">ビルドファイル、シミュレータ、接続した端末用のファイル。<a href="/ja/guides/xcode-disk-space/">消せるものを見る</a></td></tr>
+<tr><th scope="row">Docker</th><td data-label="場所"><code>~/Library/Containers/com.docker.docker</code></td><td data-label="中身">すべてのイメージ、コンテナ、ボリュームが入った1つの大きなファイル。<a href="/ja/guides/docker-disk-space/">減らし方を見る</a></td></tr>
+<tr><th scope="row">Android Studio</th><td data-label="場所"><code>~/Library/Android/sdk</code><br><code>~/.android/avd</code></td><td data-label="中身">Android SDKの各バージョン、エミュレータとそのデータ</td></tr>
+<tr><th scope="row">Gradle</th><td data-label="場所"><code>~/.gradle</code></td><td data-label="中身">AndroidやJavaのプロジェクトで使うライブラリとビルドキャッシュ</td></tr>
+<tr><th scope="row">npm、Yarn、pnpm</th><td data-label="場所"><code>~/.npm</code><br><code>~/Library/Caches/Yarn</code><br><code>~/Library/pnpm</code></td><td data-label="中身">ダウンロードしたパッケージ。<a href="/ja/guides/delete-node-modules/">各プロジェクトのnode_modules</a>は、これとは別に容量を使います</td></tr>
+<tr><th scope="row">Homebrew、Go、pip</th><td data-label="場所"><code>~/Library/Caches</code></td><td data-label="中身">ダウンロードしたファイルとビルドキャッシュ</td></tr>
+<tr><th scope="row">Rust</th><td data-label="場所"><code>~/.cargo</code><br><code>~/.rustup</code></td><td data-label="中身">ダウンロードしたパッケージと、インストールしたRustの各バージョン</td></tr>
+</tbody></table></div>
+
+<h2>ツールごとの方法で減らす</h2>
+<p>各ツールが用意している方法を使えば、必要なファイルまで消してしまう心配がありません。</p>
+<h3>Homebrew</h3>
+<p>何が削除されるかを表示します。このコマンドを実行しても、実際には何も削除されません。</p>
+<div class="cmd"><pre><code>brew cleanup --dry-run</code></pre></div>
+<p>問題なければ、<code>brew cleanup</code>を実行します。</p>
+<h3>npm</h3>
+<p>npmのキャッシュをすべて削除します。プロジェクトはそのまま動き、必要なものは次のインストール時にダウンロードされます。</p>
+<div class="cmd"><pre><code>npm cache clean --force</code></pre></div>
+<h3>Go</h3>
+<p>Goのビルドキャッシュを削除します。次のビルドには時間がかかります。</p>
+<div class="cmd"><pre><code>go clean -cache</code></pre></div>
+<h3>Android Studio</h3>
+<p>使わないバージョンのSDKはSettings → Languages &amp; Frameworks → Android SDKから、エミュレータはDevice Managerから削除できます。エミュレータを削除すると、中のアプリやデータも消えます。</p>
+
+<h2>開発ツールが原因ではないとき</h2>
+<p>Time Machineは、ローカルスナップショットを約1日間保存します。削除したばかりのファイルもその中に残っているので、削除してもすぐには空き容量が増えないことがあります。スナップショットの一覧は、次のコマンドで確認できます。</p>
+<div class="cmd"><pre><code>tmutil listlocalsnapshots /</code></pre></div>
+<p>時間がたつか、空き容量が必要になると、<a href="https://support.apple.com/ja-jp/102154">macOSが自動で削除します</a>。何もしなくて大丈夫です。</p>
+
+<h2>触らないほうがよいもの</h2>
+<ul><li><strong>「ライブラリ」の中のフォルダ全体。</strong><code>Application Support</code>や<code>Containers</code>などには、不要なファイルだけでなく、アプリのデータや設定も入っています。</li>
+<li><strong><code>~/.ssh</code>、<code>~/.gnupg</code>、<code>~/.aws</code>などの隠しフォルダ。</strong>鍵やログイン情報が入っています。</li>
+<li><strong><code>~/.gradle</code>や<code>~/.cargo</code>のフォルダ全体。</strong>ダウンロードしたファイルのほかに、設定やログイン情報が入っていることがあります。</li>
+<li><strong><code>Docker.raw</code>。</strong>削除すると、Dockerの中のデータベースも消えます。</li></ul>
+
+<section class="app">
+<h2>Detritusなら、調べる手間いらず</h2>
+<p>Detritusは無料のMacアプリです。ここで紹介したツールをはじめ、数十種類の開発ツールに対応しています。消しても大丈夫な容量をツールごとに表示し、確認画面のあと、ツールが作り直せるファイルやダウンロードし直せるファイルだけを削除します。</p>
+<p>対象は開発ツールのファイルだけです。「システムデータ」が大きい原因がほかにある場合、Detritusでは見つかりません。</p>
+<picture><source srcset="/assets/shots/ja/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/ja/light-home.webp" width="2240" height="1800" alt="Detritusのホーム画面。消しても大丈夫な容量と、アプリごとの内訳が表示されています。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">無料でダウンロード</a>
+<p class="fine">無料 · macOS 15以降 · Appleシリコン、Intel対応 · <a href="/ja/">Detritusでできること</a></p>
+</section>
+
+<h2>ほかの記事</h2>
+<ul class="more">
+<li><a href="/ja/guides/xcode-disk-space/">Xcodeの容量を減らす方法</a></li>
+<li><a href="/ja/guides/delete-node-modules/">node_modulesを一括で削除する方法</a></li>
+<li><a href="/ja/guides/docker-disk-space/">Dockerの容量を減らす方法</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>記載のツール名は各社の商標です。サイトのアクセス数は、Cookieを使わず匿名で集計しています。</span><a href="/ja/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

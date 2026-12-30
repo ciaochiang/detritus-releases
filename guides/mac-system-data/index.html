@@ -6,6 +6,10 @@
 <title>System Data is huge on your Mac? Check your developer tools</title>
 <meta name="description" content="Xcode, Docker, Android Studio and package managers can hide many gigabytes in System Data. How to see which one it is, and what's safe to delete.">
 <link rel="canonical" href="https://detritusapp.com/guides/mac-system-data/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/mac-system-data/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/mac-system-data/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/mac-system-data/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/mac-system-data/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="System Data is huge on your Mac? Check your developer tools">
 <meta property="og:description" content="Xcode, Docker, Android Studio and package managers can hide many gigabytes in System Data. How to see which one it is, and what's safe to delete.">
@@ -48,7 +52,7 @@
 </tbody></table></div>
 
 <h2>Clean up each tool in its own way</h2>
-<p>These use the tools' own commands, so they know what's safe to remove:</p>
+<p>Each tool has its own way to clean up, so nothing it needs gets lost:</p>
 <h3>Homebrew</h3>
 <p>Shows what it would delete, without deleting anything:</p>
 <div class="cmd"><pre><code>brew cleanup --dry-run</code></pre></div>
@@ -60,7 +64,7 @@
 <p>Deletes Go's build files. The next build takes longer.</p>
 <div class="cmd"><pre><code>go clean -cache</code></pre></div>
 <h3>Android Studio</h3>
-<p>Remove Android versions you don't build for in Settings → Languages &amp; Frameworks → Android SDK, and emulators in Device Manager.</p>
+<p>Remove Android versions you don't build for in Settings → Languages &amp; Frameworks → Android SDK, and emulators in Device Manager. An emulator's apps and data go with it.</p>
 
 <h2>If it isn't your tools</h2>
 <p>Time Machine keeps snapshots of your disk for about a day, also of files you've just deleted. So space can come back later than you expect. This lists them:</p>
@@ -70,6 +74,7 @@
 <h2>Leave these alone</h2>
 <ul><li><strong>Whole folders in Library,</strong> such as <code>Application Support</code> or <code>Containers</code>. They hold your apps' data and settings, not only leftovers.</li>
 <li><strong>Hidden folders like <code>~/.ssh</code>, <code>~/.gnupg</code> and <code>~/.aws</code>.</strong> They hold your keys and sign-ins.</li>
+<li><strong><code>~/.gradle</code> and <code>~/.cargo</code> as a whole.</strong> Your settings and sign-ins can be in there too, beside the downloads.</li>
 <li><strong><code>Docker.raw</code>.</strong> Deleting it deletes your databases in Docker too.</li></ul>
 
 <section class="app">

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerの容量が大きすぎる？pruneで消えるもの、残るもの</title>
+<meta name="description" content="docker system pruneで何が消えて何が残るのか、ボリュームに注意が必要な理由、データベースを消さずにMacの空き容量を増やす手順をまとめました。">
+<link rel="canonical" href="https://detritusapp.com/ja/guides/docker-disk-space/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/docker-disk-space/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/docker-disk-space/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/docker-disk-space/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dockerの容量が大きすぎる？pruneで消えるもの、残るもの">
+<meta property="og:description" content="docker system pruneで何が消えて何が残るのか、ボリュームに注意が必要な理由、データベースを消さずにMacの空き容量を増やす手順をまとめました。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/ja/guides/docker-disk-space/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="コピー" data-copied="コピーしました" data-by-hand="コマンドを選択してコピーしてください">
+<header class="top"><div><a class="brand" href="/ja/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">ダウンロード</a></div></header>
+
+<main><article>
+<h1>Dockerの容量が大きすぎる？pruneで消えるもの、残るもの</h1>
+<p class="lede">Dockerは、古いイメージ、停止したコンテナ、ビルドキャッシュを、削除するまで残し続けます。削除用のコマンドはおおむね安全ですが、ボリュームや停止中のコンテナに保存したデータには注意が必要です。</p>
+<div class="short"><b>要点</b><ul>
+<li>まずは<code>docker builder prune</code>から。消えるのはビルドキャッシュだけです</li>
+<li><code>docker system prune</code>は、停止中のコンテナもすべて削除します。中に保存したファイルも消えます</li>
+<li>データベースはたいていボリュームにあります。不要だと確認できたもの以外は消さないでください</li></ul></div>
+
+<h2>何が容量を使っているか調べる</h2>
+<p>Dockerを起動して、ターミナルに次のコマンドを貼り付けます。</p>
+<div class="cmd"><pre><code>docker system df</code></pre></div>
+<p>イメージ、コンテナ、ボリューム、ビルドキャッシュのサイズと、減らせる量が表示されます。注意したいのは、右端のRECLAIMABLE列です。ボリュームの場合は「どのコンテナからも使われていない」という意味でしかなく、データベースが入っている可能性もあります。</p>
+
+<h2>コマンドごとに消えるもの</h2>
+<div class="table" role="region" aria-label="Dockerのコマンドごとに消えるもの" tabindex="0"><table>
+<thead><tr><th scope="col">コマンド</th><th scope="col">消えるもの</th><th scope="col">残るもの</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>docker builder prune</code></th><td data-label="消えるもの">どのイメージからも使われていないビルドキャッシュ</td><td data-label="残るもの">イメージ、コンテナ、ボリューム</td></tr>
+<tr><th scope="row"><code>docker image prune</code></th><td data-label="消えるもの">再ビルド後に残った、タグのないイメージ</td><td data-label="残るもの">タグ付きのイメージ</td></tr>
+<tr><th scope="row"><code>docker system prune</code></th><td data-label="消えるもの">上の2つに加えて、停止中のすべてのコンテナと、使われていないネットワーク</td><td data-label="残るもの">タグ付きのイメージ、ボリューム</td></tr>
+<tr><th scope="row"><code>docker system prune -a</code></th><td data-label="消えるもの">上のすべてに加えて、どのコンテナからも使われていないイメージ</td><td data-label="残るもの">ボリューム</td></tr>
+<tr><th scope="row"><code>docker system prune -a --volumes</code></th><td data-label="消えるもの">上のすべてに加えて、使われていない匿名ボリューム</td><td data-label="残るもの">名前付きボリューム</td></tr>
+<tr><th scope="row"><code>docker volume prune -a</code></th><td data-label="消えるもの">使われていないすべてのボリューム。<strong>名前付きも消えます</strong></td><td data-label="残るもの">コンテナが使っているボリューム</td></tr>
+</tbody></table></div>
+<p>どのコマンドも、削除する対象の種類を表示して、実行前に確認を求めます。1つずつの一覧は出ないので、先に自分で確認してください。匿名ボリュームにデータベースが入っていることもあります。</p>
+
+<h2>おすすめの手順</h2>
+<p>まずビルドキャッシュを削除します。必要になればDockerが作り直すので、次のビルドに時間がかかるだけです。</p>
+<div class="cmd"><pre><code>docker builder prune</code></pre></div>
+<p>まだ足りなければ、停止中のものも含めてコンテナを確認します。</p>
+<div class="cmd"><pre><code>docker ps -a</code></pre></div>
+<p>停止中のコンテナも、その中に保存したファイルも不要なら、次のコマンドでまとめて削除できます。使われていないビルドキャッシュと、タグのないイメージも消えます。</p>
+<div class="cmd"><pre><code>docker system prune</code></pre></div>
+<p><code>-a</code>を付けると、どのコンテナからも使われていないイメージも削除されるので、空き容量を最も増やせます。たいていはダウンロードかビルドで元に戻せますが、Dockerfileがもう手元にないイメージなど、戻せないものがないか先に確認してください。</p>
+
+<h2>ボリュームに注意が必要な理由</h2>
+<p>コンテナは使い捨てが前提です。PostgresやMySQLのデータベース、アップロードされたファイルなど、残しておきたいデータはボリュームに保存します。イメージはダウンロードし直せますが、ボリュームの中身はたいてい元に戻せません。</p>
+<p>とくに危ないのは、2つのコマンドを続けて実行するときです。<code>docker system prune</code>で停止中のコンテナが消えると、そのコンテナのボリュームは「使われていない」扱いになります。そのあと<code>docker volume prune -a</code>を実行すると、データベースごと消えてしまいます。</p>
+<p>Docker 23より前のバージョンでは、<code>docker volume prune</code>と<code>docker system prune --volumes</code>で、<a href="https://docs.docker.com/engine/release-notes/23.0/">名前付きボリュームも消えます</a>。一覧を確認して、もう不要だとわかっているものだけを、名前を指定して削除するのが確実です。</p>
+<div class="cmd"><pre><code>docker volume ls</code></pre></div>
+<p><code>docker volume rm</code>のあとにボリューム名を指定すると、そのボリュームだけを削除できます。</p>
+
+<h2>削除したのに空き容量が増えないとき</h2>
+<p>Docker Desktopは、すべてのデータを<code>Docker.raw</code>という1つのファイルに保存しています。Finderには、実際のサイズではなく上限のサイズが表示されることがあり、数百GBに見える場合もあります。実際のサイズは、次のコマンドで確認できます。</p>
+<div class="cmd"><pre><code>du -h ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre></div>
+<p>削除したあと、このファイルは自動で小さくなりますが、<a href="https://docs.docker.com/desktop/troubleshoot-and-support/faqs/macfaqs/">数分かかることがあります</a>。ファイル自体は消さないでください。イメージもコンテナもボリュームも、すべてこの中にあります。Dockerの設定でディスクの上限を小さくした場合も、これらはすべて消えます。</p>
+
+<section class="app">
+<h2>安全に消せる分は、Detritusにおまかせ</h2>
+<p>Detritusは無料のMacアプリで、Dockerをはじめ数十種類の開発ツールに対応しています。Dockerの起動中に「空き容量を増やす」を押すと、1週間使っていないビルドキャッシュとタグのないイメージを、Docker自身のコマンドで削除します。</p>
+<p>停止中のコンテナと、そのほかの使っていないイメージは、一覧から自分で選べます。ボリュームは表示も削除もしません。</p>
+<picture><source srcset="/assets/shots/ja/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/ja/light-home.webp" width="2240" height="1800" alt="Detritusのホーム画面。消しても大丈夫な容量と、アプリごとの内訳が表示されています。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">無料でダウンロード</a>
+<p class="fine">無料 · macOS 15以降 · Appleシリコン、Intel対応 · <a href="/ja/">Detritusでできること</a></p>
+</section>
+
+<h2>ほかの記事</h2>
+<ul class="more">
+<li><a href="/ja/guides/xcode-disk-space/">Xcodeの容量を減らす方法</a></li>
+<li><a href="/ja/guides/mac-system-data/">Macの「システムデータ」を減らす方法</a></li>
+<li><a href="/ja/guides/delete-node-modules/">node_modulesを一括で削除する方法</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>記載のツール名は各社の商標です。サイトのアクセス数は、Cookieを使わず匿名で集計しています。</span><a href="/ja/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

@@ -52,6 +52,7 @@ def translated(page, words, folder):
     page = page.replace(f'rel="canonical" href="{SITE}/"', f'rel="canonical" href="{url}"')
     page = page.replace(f'property="og:url" content="{SITE}/"', f'property="og:url" content="{url}"')
     page = re.sub(r'(src|href)="(assets/|appcast\.xml)', r'\1="/\2', page)
+    page = page.replace('href="/guides/', f'href="/{folder}/guides/')
     page = page.replace('"/assets/shots/', f'"/assets/shots/{folder}/')
     page = page.replace('</svg>English</summary>', f'</svg>{words["name"]}</summary>')
     page = page.replace(' aria-current="page"', "").replace(f'<a href="/{folder}/"', f'<a href="/{folder}/" aria-current="page"')
@@ -64,12 +65,12 @@ def sitemap():
     for folder in FOLDERS:
         words = json.loads((HERE / "translations" / f"{folder}.json").read_text("utf-8"))
         versions.append((words["hreflang"], f"{SITE}/{folder}/"))
-    links = "".join(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}"/>\n'
-                    for code, url in versions + [("x-default", f"{SITE}/")])
-    pages = "".join(f"  <url>\n    <loc>{url}</loc>\n{links}  </url>\n" for _, url in versions)
-    # The guides, in English only.
-    for guide in sorted((HERE / "guides").glob("*/index.html")):
-        pages += f"  <url>\n    <loc>{SITE}/guides/{guide.parent.name}/</loc>\n  </url>\n"
+    pages = ""
+    # The home page, then each guide. The guides are written by hand in every language.
+    for path in [""] + [f"guides/{guide.parent.name}/" for guide in sorted((HERE / "guides").glob("*/index.html"))]:
+        links = "".join(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}{path}"/>\n'
+                        for code, url in versions + [("x-default", f"{SITE}/")])
+        pages += "".join(f"  <url>\n    <loc>{url}{path}</loc>\n{links}  </url>\n" for _, url in versions)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{pages}</urlset>\n')
 
