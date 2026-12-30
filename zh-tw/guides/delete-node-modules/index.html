@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>node_modules 太佔空間？一次找出來刪掉</title>
+<meta name="description" content="用一行指令找出 Mac 上所有 node_modules 和各自的大小，刪除前該檢查什麼，要用時怎麼裝回來。">
+<link rel="canonical" href="https://detritusapp.com/zh-tw/guides/delete-node-modules/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/delete-node-modules/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/delete-node-modules/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/delete-node-modules/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/delete-node-modules/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="node_modules 太佔空間？一次找出來刪掉">
+<meta property="og:description" content="用一行指令找出 Mac 上所有 node_modules 和各自的大小，刪除前該檢查什麼，要用時怎麼裝回來。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/zh-tw/guides/delete-node-modules/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="拷貝" data-copied="已拷貝" data-by-hand="請選取指令來拷貝">
+<header class="top"><div><a class="brand" href="/zh-tw/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></div></header>
+
+<main><article>
+<h1>node_modules 太佔空間？一次找出來刪掉</h1>
+<p class="lede">每個 JavaScript 專案都有自己的一份 package，常常一個就好幾百 MB。沒在做的專案，這些空間都可以拿回來。</p>
+<div class="short"><b>先講結論</b><ul>
+<li>專案裡有 <code>package.json</code> 和 lockfile，就可以放心刪</li>
+<li><code>node_modules</code> 裡沒有你寫的程式碼</li>
+<li>要用時跑一次 <code>npm ci</code> 之類的指令，就會裝回來</li></ul></div>
+
+<h2>找出所有 node_modules</h2>
+<p>打開「終端機」，先進到你放專案的檔案夾。名稱不一樣的話，記得改成你的：</p>
+<div class="cmd"><pre><code>cd ~/Projects</code></pre></div>
+<p>接著列出裡面所有的 <code>node_modules</code>，從大排到小。這行只會計算大小，不會刪除：</p>
+<div class="cmd"><pre><code>find . -name node_modules -type d -prune -exec du -sh {} + | sort -hr</code></pre></div>
+<p>在放專案的檔案夾裡執行就好，不要對整個個人檔案夾跑。有些 App 和指令工具也有自己的 <code>node_modules</code>，刪掉就不能用了。</p>
+
+<h2>刪除前先檢查</h2>
+<p>看看專案檔案夾裡有沒有這兩樣：</p>
+<ul><li><strong><code>package.json</code>：</strong>專案需要哪些 package 的清單</li>
+<li><strong>lockfile：</strong>記錄每個 package 的確切版本，可能是 <code>package-lock.json</code>、<code>yarn.lock</code>、<code>pnpm-lock.yaml</code>、<code>bun.lock</code> 或 <code>bun.lockb</code>。如果是 monorepo，可能放在最上層的檔案夾</li></ul>
+<p>沒有 lockfile 的先別刪。重新安裝可能會裝到比較新的版本，專案不一定跑得起來。</p>
+<p>另外，如果你直接改過 <code>node_modules</code> 裡的檔案，或專案用到現在已經抓不到的私有 package，也請留著。</p>
+
+<h2>刪除 node_modules</h2>
+<p>專案還在跑的話先停掉，再把 <code>old-project</code> 換成你的專案名稱：</p>
+<div class="cmd"><pre><code>rm -rf old-project/node_modules</code></pre></div>
+<p>這行會直接刪除，不會經過垃圾桶，按下 Return 前請再看一次。名稱裡有空格的話，要加上引號：<code>rm -rf "my old project/node_modules"</code></p>
+<p>要一次整理很多專案，可以用 <a href="https://github.com/voidcosmos/npkill">npkill</a>。它會在終端機列出清單，用方向鍵選、按空白鍵刪除：</p>
+<div class="cmd"><pre><code>npx npkill</code></pre></div>
+
+<h2>要用時怎麼裝回來</h2>
+<p>在專案檔案夾裡，執行對應的安裝指令：</p>
+<div class="table" role="region" aria-label="安裝指令" tabindex="0"><table>
+<thead><tr><th scope="col">Lockfile</th><th scope="col">指令</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>package-lock.json</code></th><td data-label="指令"><code>npm ci</code></td></tr>
+<tr><th scope="row"><code>yarn.lock</code></th><td data-label="指令"><code>yarn install</code></td></tr>
+<tr><th scope="row"><code>pnpm-lock.yaml</code></th><td data-label="指令"><code>pnpm install</code></td></tr>
+<tr><th scope="row"><code>bun.lock</code> 或 <code>bun.lockb</code></th><td data-label="指令"><code>bun install</code></td></tr>
+</tbody></table></div>
+
+<h2>補充</h2>
+<ul><li><strong>用 pnpm 的話，實際多出來的空間可能比較少。</strong>pnpm 的專案會共用同一份檔案，要等到沒有專案在用，空間才會空出來。<code>pnpm store prune</code> 可以清掉沒有專案在用的 package。</li>
+<li><strong>檔案夾的日期不等於上次寫這個專案的時間。</strong>那大概是上次安裝 package 的時間，要以程式碼最後改動的時間為準。</li>
+<li><strong>build 產生的檔案夾也能刪。</strong>例如 Next.js 的 <code>.next</code>，下次 build 就會重新產生。</li></ul>
+
+<section class="app">
+<h2>不想一個個找？交給 Detritus</h2>
+<p>Detritus 是免費的 Mac App，會列出你的專案和各自佔用的空間，最久沒動的排最前面。有 lockfile 能裝回來的 <code>node_modules</code>，才會列出來讓你清。</p>
+<p>要清哪些專案由你決定，刪除前也會先確認。首頁的「清理」和「自動清理」都不會刪除專案裡的 <code>node_modules</code>。</p>
+<picture><source srcset="/assets/shots/zh-tw/dark-projects.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/zh-tw/light-projects.webp" width="2240" height="1336" alt="Detritus 的專案頁面：舊專案佔了多少空間，每個專案上次改動的時間。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">免費下載</a>
+<p class="fine">免費 · 需要 macOS 15 以上 · 支援 Apple 晶片與 Intel · <a href="/zh-tw/">看看 Detritus 能做什麼</a></p>
+</section>
+
+<h2>其他文章</h2>
+<ul class="more">
+<li><a href="/zh-tw/guides/xcode-disk-space/">Xcode 佔用太多空間</a></li>
+<li><a href="/zh-tw/guides/mac-system-data/">Mac「系統資料」太大</a></li>
+<li><a href="/zh-tw/guides/docker-disk-space/">Docker 佔用太多空間</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>各工具名稱為其所屬公司的商標。本站瀏覽次數僅以匿名方式統計，不使用 cookie。</span><a href="/zh-tw/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

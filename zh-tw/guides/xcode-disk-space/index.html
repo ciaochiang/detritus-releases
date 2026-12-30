@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xcode 佔用太多空間？哪些檔案可以刪</title>
+<meta name="description" content="Xcode 用久了，Mac 空間越來越少？整理 DerivedData、Simulator、舊版 iOS 的清理方法，還有哪些檔案千萬別刪。">
+<link rel="canonical" href="https://detritusapp.com/zh-tw/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/xcode-disk-space/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Xcode 佔用太多空間？哪些檔案可以刪">
+<meta property="og:description" content="Xcode 用久了，Mac 空間越來越少？整理 DerivedData、Simulator、舊版 iOS 的清理方法，還有哪些檔案千萬別刪。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/zh-tw/guides/xcode-disk-space/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="拷貝" data-copied="已拷貝" data-by-hand="請選取指令來拷貝">
+<header class="top"><div><a class="brand" href="/zh-tw/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></div></header>
+
+<main><article>
+<h1>Xcode 佔用太多空間？哪些檔案可以刪</h1>
+<p class="lede">真正佔空間的通常不是 Xcode 本身，而是用久了累積下來的 build files、Simulator 和舊版 iOS。大部分都能清，但有幾樣要先看過再刪。</p>
+<div class="short"><b>先講結論</b><ul>
+<li><strong>隨時可以刪：</strong>build files（DerivedData）、已經打不開的 Simulator</li>
+<li><strong>沒在用就能刪：</strong>舊版 iOS、以前接過的 iPhone 留下的檔案</li>
+<li><strong>看過再決定：</strong>Archives、裡面有資料的 Simulator</li></ul></div>
+
+<h2>先看看空間被誰佔走</h2>
+<p>打開「終端機」，貼上這行指令。它只會計算大小，不會刪除任何東西，大約要等一分鐘。</p>
+<div class="cmd"><pre><code>du -sh ~/Library/Developer/Xcode/* ~/Library/Developer/CoreSimulator/Devices | sort -hr</code></pre></div>
+<p>最佔空間的通常是這幾個：</p>
+<div class="table" role="region" aria-label="Xcode 的檔案" tabindex="0"><table>
+<thead><tr><th scope="col">檔案夾</th><th scope="col">裡面是什麼</th><th scope="col">可以刪嗎？</th></tr></thead>
+<tbody>
+<tr><th scope="row">DerivedData</th><td data-label="裡面是什麼">每個專案的 build files 和索引</td><td data-label="可以刪嗎？">可以，Xcode 會重新產生</td></tr>
+<tr><th scope="row">iOS DeviceSupport</th><td data-label="裡面是什麼">每支 iPhone 接上 Mac 時拷貝過來的檔案</td><td data-label="可以刪嗎？">沒在用的 iPhone 和 iOS 版本可以刪，下次接上時會再拷貝一次</td></tr>
+<tr><th scope="row">Devices</th><td data-label="裡面是什麼">你的 Simulator，包含裡面的 App 和資料</td><td data-label="可以刪嗎？">只刪用不到的，裡面的資料救不回來</td></tr>
+<tr><th scope="row">Archives</th><td data-label="裡面是什麼">準備上架 App Store 時打包的版本</td><td data-label="可以刪嗎？">小心，刪了就沒辦法再做出一模一樣的</td></tr>
+</tbody></table></div>
+<p>Simulator 用的 iOS 不在這份清單裡。它們放在個人檔案夾以外的地方，一個版本常常就有好幾 GB。</p>
+
+<h2>清除 DerivedData</h2>
+<ol><li>先結束 Xcode。</li><li>在 Finder 選單列點「前往」→「前往檔案夾」，貼上 <code>~/Library/Developer/Xcode/DerivedData</code></li><li>把用不到的專案檔案夾丟到垃圾桶，要全部丟掉也可以。最後記得清空垃圾桶，空間才會真的多出來。</li></ol>
+<p>你寫的程式碼不在這裡面，不用擔心。只是下次 build 要從頭來，會比較久，Swift package 可能也要重新下載。</p>
+<p>如果你改過 DerivedData 的位置，可以到 Xcode → Settings → Locations 查看。</p>
+
+<h2>刪除打不開的 Simulator</h2>
+<p>移除舊版 iOS 之後，用那個版本的 Simulator 還會留在硬碟裡，打不開又佔空間。先列出來看看：</p>
+<div class="cmd"><pre><code>xcrun simctl list devices unavailable</code></pre></div>
+<p>確認沒問題，就用這行刪除，裡面的 App 和資料也會一起刪掉：</p>
+<div class="cmd"><pre><code>xcrun simctl delete unavailable</code></pre></div>
+<p>還能用的 Simulator，請到 Xcode → Window → Devices and Simulators 刪除。不要直接去刪 <code>CoreSimulator</code> 裡的檔案夾，Xcode 有自己的一份清單，會對不起來。</p>
+
+<h2>移除舊版 iOS</h2>
+<p>打開 Xcode → Settings → Components，在 Other Installed Platforms 找到不再測試的版本，點旁邊的資訊按鈕，再點 Delete。之後用那個版本的 Simulator 會打不開，要用的話重新下載就好。</p>
+<p>也可以用終端機列出所有版本、大小和識別碼：</p>
+<div class="cmd"><pre><code>xcrun simctl runtime list</code></pre></div>
+<p>要刪除其中一個，就在 <code>xcrun simctl runtime delete</code> 後面加上識別碼。最後再加上 <code>--dry-run</code>，可以先看看會刪掉什麼。</p>
+
+<h2>這些別急著刪</h2>
+<ul><li><strong>還有人在用的版本的 Archives。</strong>要看懂使用者的當機報告，得靠 archive 裡的符號檔。就算用同一份程式碼重新 build，也不會是同一份 archive。確定不要的，可以到 Window → Organizer 刪除。</li>
+<li><strong>裡面有資料的 Simulator，</strong>例如你手動設定好的測試帳號。</li>
+<li><strong><code>~/Library/Developer/Xcode</code> 裡的 <code>UserData</code>。</strong>你的 Xcode 設定都在裡面。</li></ul>
+
+<section class="app">
+<h2>不想自己找？交給 Detritus</h2>
+<p>Detritus 是免費的 Mac App，會幫你分好哪些能清。按下「清理」，就會刪除專案已經不在或 30 天沒用到的 build files、打不開的 Simulator，還有以前接過的手機留下的舊檔案。Xcode 正在使用的檔案不會刪除。</p>
+<p>舊版 iOS、你自己的 Simulator 和 Archives 不會一起清掉。它們會列在 Xcode 頁面，由你自己選。</p>
+<picture><source srcset="/assets/shots/zh-tw/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/zh-tw/light-home.webp" width="2240" height="1800" alt="Detritus 首頁：可以放心清掉多少空間，每個 App 各佔一行。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">免費下載</a>
+<p class="fine">免費 · 需要 macOS 15 以上 · 支援 Apple 晶片與 Intel · <a href="/zh-tw/">看看 Detritus 能做什麼</a></p>
+</section>
+
+<h2>其他文章</h2>
+<ul class="more">
+<li><a href="/zh-tw/guides/mac-system-data/">Mac「系統資料」太大</a></li>
+<li><a href="/zh-tw/guides/delete-node-modules/">刪除舊的 node_modules</a></li>
+<li><a href="/zh-tw/guides/docker-disk-space/">Docker 佔用太多空間</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>各工具名稱為其所屬公司的商標。本站瀏覽次數僅以匿名方式統計，不使用 cookie。</span><a href="/zh-tw/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>
