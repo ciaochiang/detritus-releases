@@ -4,6 +4,15 @@
     <title>Detritus</title>
     <language>en</language>
     <item>
+      <title>Version 0.6.0</title>
+      <pubDate>Thu, 31 Dec 2026 03:33:11 GMT</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.6.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description>&lt;p&gt;Simpler screens, a Free Up Automatically that looks after your free space, and now in Traditional Chinese and Japanese.&lt;/p&gt;&lt;h3&gt;New&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Speaks Traditional Chinese and Japanese, following your Mac&amp;#x27;s language.&lt;/li&gt;&lt;li&gt;Simpler screens, with fewer words and nothing said twice.&lt;/li&gt;&lt;li&gt;Free Up Automatically now watches your free space, with no limit to set. It deletes only when your Mac is running short, and keeps things you use again for longer.&lt;/li&gt;&lt;li&gt;Every code editor and AI coding tool has its own line, like VS Code, Cursor, Claude Code and Codex.&lt;/li&gt;&lt;li&gt;Frees up older versions of GitHub Copilot and Grok, and Zed&amp;#x27;s language tools once you haven&amp;#x27;t opened Zed for a month. Your chats, settings and sign-ins are never touched.&lt;/li&gt;&lt;li&gt;Frees up more from Node.js, React Native and Android: nvm&amp;#x27;s leftover downloads, React Native downloads you haven&amp;#x27;t used in a month, and older CMake versions you pick yourself.&lt;/li&gt;&lt;li&gt;Clicking the notification from Free Up Automatically shows what it deleted.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Fixed&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;The amount you can free up no longer jumps when a tool runs for just a moment.&lt;/li&gt;&lt;li&gt;Keeps the Android version a project needs in a case it used to miss.&lt;/li&gt;&lt;li&gt;Free Up Automatically no longer deletes build files again and again when something else is filling your Mac.&lt;/li&gt;&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/ciaochiang/detritus-releases/releases/download/v0.6.0/Detritus-0.6.0.zip" length="4833812" type="application/octet-stream" sparkle:edSignature="T4vaFaceUTWJ7EBrBGAfeeLtH9Ju0B+2JFowWhXrJcW6/d/BvJiNEsbm4eRZRRNudkC+VsfZMpBRLerjfGD9Bg==" />
+    </item>
+    <item>
       <title>Version 0.5.0</title>
       <pubDate>Tue, 29 Dec 2026 03:56:08 GMT</pubDate>
       <sparkle:version>5</sparkle:version>
