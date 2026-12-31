@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xcodeの容量を減らす方法：消していいもの、残すもの</title>
+<meta name="description" content="Xcodeを使っていてMacの容量が足りなくなったときの対処法。DerivedData、シミュレータ、古いiOSランタイムの削除方法と、消してはいけないファイルをまとめました。">
+<link rel="canonical" href="https://detritusapp.com/ja/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/xcode-disk-space/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/xcode-disk-space/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Xcodeの容量を減らす方法：消していいもの、残すもの">
+<meta property="og:description" content="Xcodeを使っていてMacの容量が足りなくなったときの対処法。DerivedData、シミュレータ、古いiOSランタイムの削除方法と、消してはいけないファイルをまとめました。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/ja/guides/xcode-disk-space/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="コピー" data-copied="コピーしました" data-by-hand="コマンドを選択してコピーしてください">
+<header class="top"><div><a class="brand" href="/ja/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">ダウンロード</a></div></header>
+
+<main><article>
+<h1>Xcodeの容量を減らす方法：消していいもの、残すもの</h1>
+<p class="lede">容量を使っているのは、たいていXcode本体ではありません。使っているうちにたまったビルドファイル、シミュレータ、古いiOSのランタイムです。多くは削除できますが、確認してから消したいものもあります。</p>
+<div class="short"><b>要点</b><ul>
+<li><strong>いつ消しても大丈夫：</strong>ビルドファイル（DerivedData）、起動できなくなったシミュレータ</li>
+<li><strong>使っていなければ消せる：</strong>古いiOSのランタイム、以前接続したiPhone用のファイル</li>
+<li><strong>確認してから：</strong>アーカイブ、データが入ったシミュレータ</li></ul></div>
+
+<h2>何が容量を使っているか調べる</h2>
+<p>ターミナルを開いて、次のコマンドを貼り付けます。サイズを調べるだけで、何も削除しません。1分ほどかかることがあります。</p>
+<div class="cmd"><pre><code>du -sh ~/Library/Developer/Xcode/* ~/Library/Developer/CoreSimulator/Devices | sort -hr</code></pre></div>
+<p>大きくなりやすいのは、次のフォルダです。</p>
+<div class="table" role="region" aria-label="Xcodeのフォルダ" tabindex="0"><table>
+<thead><tr><th scope="col">フォルダ</th><th scope="col">中身</th><th scope="col">消せる？</th></tr></thead>
+<tbody>
+<tr><th scope="row">DerivedData</th><td data-label="中身">プロジェクトごとのビルドファイルとインデックス</td><td data-label="消せる？">消せます。Xcodeが作り直します</td></tr>
+<tr><th scope="row">iOS DeviceSupport</th><td data-label="中身">iPhoneを接続したときに、端末ごとにコピーされるファイル</td><td data-label="消せる？">使っていない端末やiOSの分は消せます。次に接続したときに、再度コピーされます</td></tr>
+<tr><th scope="row">Devices</th><td data-label="中身">シミュレータと、その中のアプリやデータ</td><td data-label="消せる？">使わないシミュレータだけ、下の方法で削除できます。中のデータは元に戻せません</td></tr>
+<tr><th scope="row">Archives</th><td data-label="中身">App Storeに提出するために作ったビルド</td><td data-label="消せる？">要注意。同じものは二度と作れません</td></tr>
+</tbody></table></div>
+<p>シミュレータ用のiOS（ランタイム）は、この一覧には表示されません。ホームフォルダの外にあり、1バージョンだけで数GBになることもよくあります。</p>
+
+<h2>DerivedDataを削除する</h2>
+<ol><li>Xcodeを終了します。</li><li>Finderのメニューバーで「移動」→「フォルダへ移動」を選び、<code>~/Library/Developer/Xcode/DerivedData</code>を貼り付けます。</li><li>DerivedDataの中にはプロジェクトごとのフォルダがあります。不要なものをゴミ箱に入れます。全部入れてもかまいません。最後にゴミ箱を空にすると、空き容量が増えます。</li></ol>
+<p>自分で書いたコードは、ここには入っていません。ただし、次のビルドは最初からやり直しになるので時間がかかり、Swiftパッケージのダウンロードも必要になることがあります。</p>
+<p>DerivedDataの場所を変えている場合は、Xcode → Settings → Locationsで確認できます。</p>
+
+<h2>起動できないシミュレータを削除する</h2>
+<p>古いiOSのランタイムを削除しても、それを使っていたシミュレータは残ります。起動できないのに、容量だけは使い続けます。まず一覧を確認しましょう。</p>
+<div class="cmd"><pre><code>xcrun simctl list devices unavailable</code></pre></div>
+<p>問題なければ、次のコマンドで削除します。中のアプリやデータも一緒に消えます。</p>
+<div class="cmd"><pre><code>xcrun simctl delete unavailable</code></pre></div>
+<p>まだ使えるシミュレータは、Xcode → Window → Devices and Simulatorsから削除できます。<code>CoreSimulator</code>の中のフォルダは、直接消さないでください。Xcodeの管理情報と食い違ってしまいます。</p>
+
+<h2>古いiOSのランタイムを削除する</h2>
+<p>Xcode → Settings → Componentsを開きます。Other Installed Platformsで、もうテストに使わないバージョンの横にある情報ボタンをクリックし、Deleteを選びます。そのバージョンのシミュレータは起動できなくなりますが、ダウンロードし直せばまた使えます。</p>
+<p>あとでダウンロードし直すつもりなら、その前に<code>xcrun simctl delete unavailable</code>を実行しないでください。そのシミュレータが、中のデータごと削除されます。</p>
+<p>ターミナルなら、バージョン、サイズ、識別子をまとめて確認できます。</p>
+<div class="cmd"><pre><code>xcrun simctl runtime list</code></pre></div>
+<p>削除するときは、<code>xcrun simctl runtime delete</code>のあとに識別子を指定します。末尾に<code>--dry-run</code>を足すと、何が消えるかを先に確認できます。</p>
+
+<h2>残しておきたいもの</h2>
+<ul><li><strong>まだ使われているバージョンのアーカイブ。</strong>クラッシュレポートを解読（シンボリケート）するには、アーカイブに含まれるdSYMが必要です。同じコードをビルドし直しても、同じアーカイブにはなりません。不要とわかっているものは、Window → Organizerから削除できます。</li>
+<li><strong>必要なデータが入ったシミュレータ。</strong>手作業で設定したテスト用アカウントなどです。</li>
+<li><strong><code>~/Library/Developer/Xcode</code>の中の<code>UserData</code>。</strong>Xcodeの設定が入っています。</li></ul>
+
+<section class="app">
+<h2>Detritusなら、仕分けはおまかせ</h2>
+<p>Detritusは無料のMacアプリです。「空き容量を増やす」を押すと、元のプロジェクトがもうないビルドファイル、30日間使っていないビルドファイル、起動できないシミュレータ、以前接続した端末の古いファイルを削除します。Xcodeが使用中のファイルは削除しません。</p>
+<p>古いiOSのランタイム、まだ使えるシミュレータ、アーカイブが一緒に消えることはありません。Xcodeのページに表示されるので、自分で選べます。</p>
+<picture><source srcset="/assets/shots/ja/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/ja/light-home.webp" width="2240" height="1800" alt="Detritusのホーム画面。消しても大丈夫な容量と、アプリごとの内訳が表示されています。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">無料でダウンロード</a>
+<p class="fine">無料 · macOS 15以降 · Appleシリコン、Intel対応 · <a href="/ja/">Detritusでできること</a></p>
+</section>
+
+<h2>ほかの記事</h2>
+<ul class="more">
+<li><a href="/ja/guides/mac-system-data/">Macの「システムデータ」を減らす方法</a></li>
+<li><a href="/ja/guides/delete-node-modules/">node_modulesを一括で削除する方法</a></li>
+<li><a href="/ja/guides/docker-disk-space/">Dockerの容量を減らす方法</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>記載のツール名は各社の商標です。サイトのアクセス数は、Cookieを使わず匿名で集計しています。</span><a href="/ja/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

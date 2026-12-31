@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac「系統資料」太大？先檢查開發工具</title>
+<meta name="description" content="Mac 儲存空間的「系統資料」動輒上百 GB？Xcode、Docker、Android Studio 和各種套件管理工具都可能是原因。教你找出是誰佔的，以及怎麼安全清理。">
+<link rel="canonical" href="https://detritusapp.com/zh-tw/guides/mac-system-data/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/mac-system-data/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/mac-system-data/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/mac-system-data/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/mac-system-data/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mac「系統資料」太大？先檢查開發工具">
+<meta property="og:description" content="Mac 儲存空間的「系統資料」動輒上百 GB？Xcode、Docker、Android Studio 和各種套件管理工具都可能是原因。教你找出是誰佔的，以及怎麼安全清理。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/zh-tw/guides/mac-system-data/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="拷貝" data-copied="已拷貝" data-by-hand="請選取指令來拷貝">
+<header class="top"><div><a class="brand" href="/zh-tw/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></div></header>
+
+<main><article>
+<h1>Mac「系統資料」太大？先檢查開發工具</h1>
+<p class="lede">如果你平常會寫 App 或做網站，「系統資料」裡常常有一大部分是開發工具產生或下載的檔案。macOS 不會告訴你是哪一個，不過花幾分鐘就查得出來。</p>
+<div class="short"><b>先講結論</b><ul>
+<li>macOS 分不出類別的檔案，都會算進「系統資料」</li>
+<li>開發工具很多檔案放在隱藏檔案夾，常常就被算在這裡</li>
+<li>先查出是哪個工具，再用它自己的方式清，不要整個刪掉「資源庫」裡的檔案夾</li></ul></div>
+
+<h2>「系統資料」到底是什麼</h2>
+<p>「系統設定」→「一般」→「儲存空間」會把檔案分成應用程式、文件、照片等類別。<a href="https://support.apple.com/guide/mac-help/syspf5a64aa6/mac">根據 Apple 的說明（英文）</a>，不屬於任何類別的檔案，像是 log、cache 和暫存檔，都會歸到「系統資料」，而且沒辦法點進去看。</p>
+<p>有裝 Xcode 的話，可能還會看到「開發者」這個類別。不過那只算 Apple 自己的工具，Docker、Android Studio、npm 都不在裡面。</p>
+
+<h2>找出是哪個工具</h2>
+<p>打開「終端機」，貼上這行指令。它會列出「資源庫」和隱藏檔案夾裡最大的 20 個，從大排到小。只會計算大小，不會刪除任何東西，可能要等幾分鐘。</p>
+<div class="cmd"><pre><code>du -sh ~/Library/* ~/.[^.]* 2&gt;/dev/null | sort -hr | head -20</code></pre></div>
+<p>macOS 可能會問要不要讓終端機讀取某些檔案夾。不允許也沒關係，只是算出來的大小會少一點。</p>
+<p>如果 <code>Library/Developer</code>、<code>Library/Containers</code> 或 <code>Library/Caches</code> 排在前面，通常是這些工具：</p>
+<div class="table" role="region" aria-label="開發工具的檔案放在哪裡" tabindex="0"><table>
+<thead><tr><th scope="col">工具</th><th scope="col">位置</th><th scope="col">裡面是什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">Xcode</th><td data-label="位置"><code>~/Library/Developer</code></td><td data-label="裡面是什麼">build files、Simulator、接過的手機留下的檔案。<a href="/zh-tw/guides/xcode-disk-space/">看哪些可以刪</a></td></tr>
+<tr><th scope="row">Docker</th><td data-label="位置"><code>~/Library/Containers/com.docker.docker</code></td><td data-label="裡面是什麼">一個很大的檔案，所有 image、container 和 volume 都在裡面。<a href="/zh-tw/guides/docker-disk-space/">看怎麼清</a></td></tr>
+<tr><th scope="row">Android Studio</th><td data-label="位置"><code>~/Library/Android/sdk</code><br><code>~/.android/avd</code></td><td data-label="裡面是什麼">各版本的 Android，還有模擬器和裡面的資料</td></tr>
+<tr><th scope="row">Gradle</th><td data-label="位置"><code>~/.gradle</code></td><td data-label="裡面是什麼">Android 和 Java 專案下載的 library 和 build files</td></tr>
+<tr><th scope="row">npm、Yarn、pnpm</th><td data-label="位置"><code>~/.npm</code><br><code>~/Library/Caches/Yarn</code><br><code>~/Library/pnpm</code></td><td data-label="裡面是什麼">下載過的 package。<a href="/zh-tw/guides/delete-node-modules/">每個專案的 node_modules</a> 還要另外算</td></tr>
+<tr><th scope="row">Homebrew、Go、pip</th><td data-label="位置"><code>~/Library/Caches</code></td><td data-label="裡面是什麼">下載的檔案和 build files</td></tr>
+<tr><th scope="row">Rust</th><td data-label="位置"><code>~/.cargo</code><br><code>~/.rustup</code></td><td data-label="裡面是什麼">下載過的 package，和你安裝的 Rust 版本</td></tr>
+</tbody></table></div>
+
+<h2>用工具自己的方式清</h2>
+<p>每個工具都有自己的清理方式，照著做就不會誤刪它需要的檔案。</p>
+<h3>Homebrew</h3>
+<p>先看看會刪掉什麼，這行不會真的刪除：</p>
+<div class="cmd"><pre><code>brew cleanup --dry-run</code></pre></div>
+<p>沒問題的話，再執行 <code>brew cleanup</code>。</p>
+<h3>npm</h3>
+<p>清空 npm 存下來的 package。專案不受影響，下次安裝時會重新下載。</p>
+<div class="cmd"><pre><code>npm cache clean --force</code></pre></div>
+<h3>Go</h3>
+<p>清除 Go 的 build files，下次 build 會比較久。</p>
+<div class="cmd"><pre><code>go clean -cache</code></pre></div>
+<h3>Android Studio</h3>
+<p>到 Settings → Languages &amp; Frameworks → Android SDK 移除用不到的 Android 版本，模擬器則在 Device Manager 刪除，裡面的 App 和資料也會一起刪掉。</p>
+
+<h2>如果不是開發工具</h2>
+<p>「時光機」會保留大約一天的快照，剛刪掉的檔案也還在裡面，所以刪完檔案，空間不一定馬上變多。用這行可以列出快照：</p>
+<div class="cmd"><pre><code>tmutil listlocalsnapshots /</code></pre></div>
+<p>不用自己處理，時間到了或空間不夠時，<a href="https://support.apple.com/zh-tw/102154">macOS 會自動刪除</a>。</p>
+
+<h2>這些不要動</h2>
+<ul><li><strong>「資源庫」裡的整個檔案夾，</strong>例如 <code>Application Support</code> 和 <code>Containers</code>。裡面有 App 的資料和設定，不是只有垃圾檔案。</li>
+<li><strong><code>~/.ssh</code>、<code>~/.gnupg</code>、<code>~/.aws</code> 這類隱藏檔案夾。</strong>裡面是你的金鑰和登入資訊。</li>
+<li><strong>整個 <code>~/.gradle</code> 或 <code>~/.cargo</code>。</strong>除了下載的檔案，裡面也可能有你的設定和登入資訊。</li>
+<li><strong><code>Docker.raw</code>。</strong>刪掉它，Docker 裡的資料庫也會一起不見。</li></ul>
+
+<section class="app">
+<h2>不想自己查？交給 Detritus</h2>
+<p>Detritus 是免費的 Mac App，知道這些工具和其他幾十種開發工具把檔案放在哪裡。它會列出每個工具可以放心清掉多少空間，跟你確認一次，只刪除工具能重新產生或下載的檔案。</p>
+<p>它只清開發工具的檔案。如果「系統資料」是被別的東西佔滿，Detritus 找不到。</p>
+<picture><source srcset="/assets/shots/zh-tw/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/zh-tw/light-home.webp" width="2240" height="1800" alt="Detritus 首頁：可以放心清掉多少空間，每個 App 各佔一行。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">免費下載</a>
+<p class="fine">免費 · 需要 macOS 15 以上 · 支援 Apple 晶片與 Intel · <a href="/zh-tw/">看看 Detritus 能做什麼</a></p>
+</section>
+
+<h2>其他文章</h2>
+<ul class="more">
+<li><a href="/zh-tw/guides/xcode-disk-space/">Xcode 佔用太多空間</a></li>
+<li><a href="/zh-tw/guides/delete-node-modules/">刪除舊的 node_modules</a></li>
+<li><a href="/zh-tw/guides/docker-disk-space/">Docker 佔用太多空間</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>各工具名稱為其所屬公司的商標。本站瀏覽次數僅以匿名方式統計，不使用 cookie。</span><a href="/zh-tw/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

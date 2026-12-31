@@ -72,3 +72,11 @@ code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:light-dark(rgb
 .more a:hover{text-decoration:underline}
 footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
 footer div{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+/* Chinese and Japanese: no tightened letters, lines a little further apart */
+:lang(zh) :is(h1,h2),:lang(ja) :is(h1,h2){letter-spacing:0;line-height:1.3}
+:lang(zh) h1,:lang(ja) h1{font-size:clamp(29px,4.2vw,44px)}
+:lang(zh) h2,:lang(ja) h2{font-size:clamp(23px,2.6vw,28px)}
+:lang(zh) body,:lang(ja) body{line-height:1.75}
+:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}

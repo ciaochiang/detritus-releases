@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macのnode_modulesを一括で探して削除する方法</title>
+<meta name="description" content="Macにあるすべてのnode_modulesをサイズ順に表示するコマンドと、削除してよいかの見分け方、必要になったときの戻し方を紹介します。">
+<link rel="canonical" href="https://detritusapp.com/ja/guides/delete-node-modules/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/delete-node-modules/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/delete-node-modules/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/delete-node-modules/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/delete-node-modules/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Macのnode_modulesを一括で探して削除する方法">
+<meta property="og:description" content="Macにあるすべてのnode_modulesをサイズ順に表示するコマンドと、削除してよいかの見分け方、必要になったときの戻し方を紹介します。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/ja/guides/delete-node-modules/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="コピー" data-copied="コピーしました" data-by-hand="コマンドを選択してコピーしてください">
+<header class="top"><div><a class="brand" href="/ja/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">ダウンロード</a></div></header>
+
+<main><article>
+<h1>Macのnode_modulesを一括で探して削除する方法</h1>
+<p class="lede">JavaScriptのパッケージは、プロジェクトごとの<code>node_modules</code>にインストールされます。1つで数百MBになることも珍しくありません。もう作業していないプロジェクトの分は、削除して容量を空けられます。</p>
+<div class="short"><b>要点</b><ul>
+<li><code>package.json</code>とロックファイルがあるプロジェクトなら、<code>node_modules</code>は消しても大丈夫です</li>
+<li><code>node_modules</code>に、自分で書いたコードは入っていません</li>
+<li><code>npm ci</code>などのコマンド1つで元に戻せます</li></ul></div>
+
+<h2>node_modulesをサイズ順に表示する</h2>
+<p>ターミナルで、プロジェクトを置いているフォルダに移動します。フォルダ名は自分の環境に合わせて変えてください。</p>
+<div class="cmd"><pre><code>cd ~/Projects</code></pre></div>
+<p>次のコマンドで、その中の<code>node_modules</code>を大きい順に表示します。サイズを調べるだけで、何も削除しません。</p>
+<div class="cmd"><pre><code>find . -name node_modules -type d -prune -exec du -sh {} + | sort -hr</code></pre></div>
+<p>ホームフォルダ全体ではなく、プロジェクトのフォルダで実行してください。アプリやコマンドラインツールの中にも、内部で<code>node_modules</code>を使っているものがあり、削除すると動かなくなります。</p>
+
+<h2>消しても大丈夫か確認する</h2>
+<p>プロジェクトのフォルダに、次の2つがあるか確認します。</p>
+<ul><li><strong><code>package.json</code>：</strong>プロジェクトに必要なパッケージの一覧</li>
+<li><strong>ロックファイル：</strong>正確なバージョンの記録。<code>package-lock.json</code>、<code>yarn.lock</code>、<code>pnpm-lock.yaml</code>、<code>bun.lock</code>、<code>bun.lockb</code>のどれかです。モノレポでは、ルートのフォルダにあることもあります</li></ul>
+<p>ロックファイルがないプロジェクトは、消さずに残しておきましょう。インストールし直すと新しいバージョンが入り、動かなくなることがあります。</p>
+<p><code>node_modules</code>の中のファイルを直接書き換えている場合や、もうダウンロードできないプライベートパッケージを使っている場合も、残しておいてください。</p>
+
+<h2>node_modulesを削除する</h2>
+<p>開発サーバーなどが動いている場合は、先に停止します。先ほどと同じプロジェクト用のフォルダで、<code>old-project</code>を自分のプロジェクト名に変えて実行してください。</p>
+<div class="cmd"><pre><code>rm -rf old-project/node_modules</code></pre></div>
+<p>ゴミ箱には入らず、すぐに削除されます。Returnキーを押す前に、もう一度コマンドを確認してください。名前にスペースがあるときは、<code>rm -rf "my old project/node_modules"</code>のように引用符で囲みます。</p>
+<p>数が多いときは、<a href="https://github.com/voidcosmos/npkill">npkill</a>が便利です。ターミナルに一覧が表示され、矢印キーで選べます。スペースキーを押すとすぐに削除されるので、先にロックファイルがあるか確認してください。これもプロジェクト用のフォルダで実行します。</p>
+<div class="cmd"><pre><code>npx npkill</code></pre></div>
+
+<h2>node_modulesを元に戻す</h2>
+<p>また必要になったら、プロジェクトのフォルダでインストールのコマンドを実行します。</p>
+<div class="table" role="region" aria-label="元に戻すコマンド" tabindex="0"><table>
+<thead><tr><th scope="col">ロックファイル</th><th scope="col">コマンド</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>package-lock.json</code></th><td data-label="コマンド"><code>npm ci</code></td></tr>
+<tr><th scope="row"><code>yarn.lock</code></th><td data-label="コマンド"><code>yarn install</code></td></tr>
+<tr><th scope="row"><code>pnpm-lock.yaml</code></th><td data-label="コマンド"><code>pnpm install</code></td></tr>
+<tr><th scope="row"><code>bun.lock</code>、<code>bun.lockb</code></th><td data-label="コマンド"><code>bun install</code></td></tr>
+</tbody></table></div>
+
+<h2>補足</h2>
+<ul><li><strong>pnpmでは、表示されたサイズほど容量が空かないことがあります。</strong>複数のプロジェクトが同じファイルを共有しているため、どこからも使われなくなるまで容量は空きません。使われていないパッケージは<code>pnpm store prune</code>で削除できます。</li>
+<li><strong><code>node_modules</code>の更新日は、最後に作業した日とは限りません。</strong>パッケージを最後にインストールした頃の日付です。コードを最後に変更した日を目安にしてください。</li>
+<li><strong>ビルドで作られるフォルダも削除できます。</strong>たとえばNext.jsの<code>.next</code>は、次のビルドで作り直されます。</li></ul>
+
+<section class="app">
+<h2>Detritusなら、一覧からすぐ見つかる</h2>
+<p>Detritusは無料のMacアプリです。長く触っていないプロジェクトから順に、それぞれのサイズと一緒に表示します。<code>node_modules</code>は、ロックファイルがあって元に戻せるものだけが対象です。</p>
+<p>どのプロジェクトを片付けるかは自分で選び、削除前に確認できます。ホーム画面の「空き容量を増やす」や「自動で空き容量を増やす」で、プロジェクトの<code>node_modules</code>が消えることはありません。</p>
+<picture><source srcset="/assets/shots/ja/dark-projects.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/ja/light-projects.webp" width="2240" height="1336" alt="Detritusのプロジェクト画面。古いプロジェクトの合計サイズと、各プロジェクトで最後に作業した時期が表示されています。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">無料でダウンロード</a>
+<p class="fine">無料 · macOS 15以降 · Appleシリコン、Intel対応 · <a href="/ja/">Detritusでできること</a></p>
+</section>
+
+<h2>ほかの記事</h2>
+<ul class="more">
+<li><a href="/ja/guides/xcode-disk-space/">Xcodeの容量を減らす方法</a></li>
+<li><a href="/ja/guides/mac-system-data/">Macの「システムデータ」を減らす方法</a></li>
+<li><a href="/ja/guides/docker-disk-space/">Dockerの容量を減らす方法</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>記載のツール名は各社の商標です。サイトのアクセス数は、Cookieを使わず匿名で集計しています。</span><a href="/ja/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>

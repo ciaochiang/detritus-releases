@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker 佔用太多空間？先搞懂 prune 刪了什麼</title>
+<meta name="description" content="docker system prune 會刪掉什麼、留下什麼？為什麼 volume 要特別小心？在 Mac 上清理 Docker，又不會誤刪資料庫的方法。">
+<link rel="canonical" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/">
+<link rel="alternate" hreflang="en" href="https://detritusapp.com/guides/docker-disk-space/">
+<link rel="alternate" hreflang="zh-Hant" href="https://detritusapp.com/zh-tw/guides/docker-disk-space/">
+<link rel="alternate" hreflang="ja" href="https://detritusapp.com/ja/guides/docker-disk-space/">
+<link rel="alternate" hreflang="x-default" href="https://detritusapp.com/guides/docker-disk-space/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Docker 佔用太多空間？先搞懂 prune 刪了什麼">
+<meta property="og:description" content="docker system prune 會刪掉什麼、留下什麼？為什麼 volume 要特別小心？在 Mac 上清理 Docker，又不會誤刪資料庫的方法。">
+<meta property="og:image" content="https://detritusapp.com/assets/og.png">
+<meta property="og:url" content="https://detritusapp.com/zh-tw/guides/docker-disk-space/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body data-copy="拷貝" data-copied="已拷貝" data-by-hand="請選取指令來拷貝">
+<header class="top"><div><a class="brand" href="/zh-tw/"><img src="/assets/icon.png" alt="">Detritus</a><a class="get" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">下載</a></div></header>
+
+<main><article>
+<h1>Docker 佔用太多空間？先搞懂 prune 刪了什麼</h1>
+<p class="lede">舊的 image、停掉的 container 和 build cache，Docker 都會一直留著，直到你叫它清。清理指令大多很安全，要小心的是存在 volume 和停掉的 container 裡的資料。</p>
+<div class="short"><b>先講結論</b><ul>
+<li>先從 <code>docker builder prune</code> 開始最安全，它只刪 build cache</li>
+<li><code>docker system prune</code> 還會刪掉所有停掉的 container，存在裡面的檔案也會不見</li>
+<li>資料庫通常放在 volume，不確定裡面是什麼就不要刪</li></ul></div>
+
+<h2>先看看空間被誰佔走</h2>
+<p>打開 Docker，在「終端機」貼上這行：</p>
+<div class="cmd"><pre><code>docker system df</code></pre></div>
+<p>它會列出 image、container、volume 和 build cache 各佔多少，以及可以清掉多少。要注意最後一欄的 RECLAIMABLE：對 volume 來說，這只代表目前沒有 container 在用，你的資料庫可能還在裡面。</p>
+
+<h2>每個指令會刪掉什麼</h2>
+<div class="table" role="region" aria-label="每個 Docker 指令會刪掉什麼" tabindex="0"><table>
+<thead><tr><th scope="col">指令</th><th scope="col">會刪除</th><th scope="col">會保留</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>docker builder prune</code></th><td data-label="會刪除">沒有 image 在用的 build cache</td><td data-label="會保留">image、container、volume</td></tr>
+<tr><th scope="row"><code>docker image prune</code></th><td data-label="會刪除">重新 build 後留下、沒有名稱的 image</td><td data-label="會保留">有名稱的 image</td></tr>
+<tr><th scope="row"><code>docker system prune</code></th><td data-label="會刪除">以上兩種，加上所有停掉的 container 和沒在用的 network</td><td data-label="會保留">有名稱的 image、volume</td></tr>
+<tr><th scope="row"><code>docker system prune -a</code></th><td data-label="會刪除">以上全部，加上沒有 container 在用的 image</td><td data-label="會保留">volume</td></tr>
+<tr><th scope="row"><code>docker system prune -a --volumes</code></th><td data-label="會刪除">以上全部，加上沒在用、沒有名稱的 volume</td><td data-label="會保留">有名稱的 volume</td></tr>
+<tr><th scope="row"><code>docker volume prune -a</code></th><td data-label="會刪除">所有沒在用的 volume，<strong>有名稱的也會刪</strong></td><td data-label="會保留">container 還在用的 volume</td></tr>
+</tbody></table></div>
+<p>每個指令執行前都會說明要刪哪幾類東西，並請你確認，但不會逐項列出來，所以要自己先看過。沒有名稱的 volume 裡也可能有資料庫。</p>
+
+<h2>建議的清理順序</h2>
+<p>先清 build cache。Docker 會重新產生，只是下次 build 會慢一點：</p>
+<div class="cmd"><pre><code>docker builder prune</code></pre></div>
+<p>還是不夠的話，看看有哪些 container，停掉的也會列出來：</p>
+<div class="cmd"><pre><code>docker ps -a</code></pre></div>
+<p>確定停掉的 container 和裡面的檔案都不要了，就用這行一起清掉，沒在用的 build cache 和沒有名稱的 image 也會刪除：</p>
+<div class="cmd"><pre><code>docker system prune</code></pre></div>
+<p>加上 <code>-a</code> 能清出最多空間，因為連目前沒在用的 image 也會刪除。大部分都能重新下載或 build，但刪除前先確認有沒有救不回來的，例如 Dockerfile 已經不在的 image。</p>
+
+<h2>為什麼 volume 要特別小心</h2>
+<p>container 本來就是用完可以丟的，要長期保存的資料會放在 volume，例如 Postgres 或 MySQL 的資料庫、使用者上傳的檔案。image 可以重新下載，volume 裡的資料通常沒辦法。</p>
+<p>連續執行兩個指令時特別容易出事：<code>docker system prune</code> 先刪掉停掉的 container，它們用的 volume 就變成「沒在用」。這時再執行 <code>docker volume prune -a</code>，資料庫就跟著不見了。</p>
+<p>Docker 23 之前的版本，<code>docker volume prune</code> 和 <code>docker system prune --volumes</code> <a href="https://docs.docker.com/engine/release-notes/23.0/">連有名稱的 volume 也會刪掉</a>。保險的做法是先列出來，只刪確定不要的：</p>
+<div class="cmd"><pre><code>docker volume ls</code></pre></div>
+<p>在 <code>docker volume rm</code> 後面加上名稱，就能刪除那一個。</p>
+
+<h2>清完了，空間怎麼沒變多？</h2>
+<p>Docker Desktop 把所有東西存在 <code>Docker.raw</code> 這個檔案裡。Finder 顯示的可能是它的上限，有時高達幾百 GB，不是實際佔用的大小。用這行可以看到真正的大小：</p>
+<div class="cmd"><pre><code>du -h ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre></div>
+<p>清理後這個檔案會自己變小，<a href="https://docs.docker.com/desktop/troubleshoot-and-support/faqs/macfaqs/">可能要等幾分鐘</a>。不要直接刪掉它，所有的 image、container 和 volume 都在裡面。在 Docker 設定裡把磁碟空間調小，也會全部刪除。</p>
+
+<section class="app">
+<h2>安全的部分，交給 Detritus</h2>
+<p>Detritus 是免費的 Mac App，支援 Docker 和其他幾十種開發工具。Docker 開著的時候，按下「清理」就會用 Docker 自己的指令，刪除一週沒用到的 build cache 和沒有名稱的 image。</p>
+<p>停掉的 container 和其他沒在用的 image，會列出來讓你自己選。volume 不會列出來，也不會刪除。</p>
+<picture><source srcset="/assets/shots/zh-tw/dark-home.webp" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" src="/assets/shots/zh-tw/light-home.webp" width="2240" height="1800" alt="Detritus 首頁：可以放心清掉多少空間，每個 App 各佔一行。"></picture>
+<a class="dl" href="https://github.com/ciaochiang/detritus-releases/releases/latest/download/Detritus.zip">免費下載</a>
+<p class="fine">免費 · 需要 macOS 15 以上 · 支援 Apple 晶片與 Intel · <a href="/zh-tw/">看看 Detritus 能做什麼</a></p>
+</section>
+
+<h2>其他文章</h2>
+<ul class="more">
+<li><a href="/zh-tw/guides/xcode-disk-space/">Xcode 佔用太多空間</a></li>
+<li><a href="/zh-tw/guides/mac-system-data/">Mac「系統資料」太大</a></li>
+<li><a href="/zh-tw/guides/delete-node-modules/">刪除舊的 node_modules</a></li>
+</ul>
+</article></main>
+
+<footer><div><span>各工具名稱為其所屬公司的商標。本站瀏覽次數僅以匿名方式統計，不使用 cookie。</span><a href="/zh-tw/">Detritus</a></div></footer>
+<script type="module" src="/guides/guide.js"></script>
+<!-- Cloudflare Web Analytics: visits only, no cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b6d39efbcf8e49cc85a61fa4b6f976d2"}'></script>
+</body>
+</html>
